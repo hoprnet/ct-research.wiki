@@ -50,16 +50,17 @@ Distribution Model
     - example:
         - assume total reward of 990’000 wxHOPR in a 3month period
 	- assume price ticket of 0.1 wxHOPR
-			 	-> ctdApp must send 9.9million 1HOP messages in 3month with 1.28 1HOP message per second
+
+	    **> ctdApp must send 9.9million 1HOP messages in 3month with 1.28 1HOP message per second**
     - questions:
 	- does we require more than one instance of ct-dApp to handle this volume ?
 	- What will append if the link between reward and stake is completely linear ? Reward distribution seams quite similar to the status quo distribution (except the NFT boost is removed)
         - do we want a stack holder of 1million token to run 10 nodes ?
 	- the lower part of the distribution is wrong. Rewards start at 2’000 token staked (more or less).
-    - Inputs from Rik added:
-	- Look at the expected growth of the network
-	- Look at the current stakers and their staked token volume
-	- 0.0001 HOPR is the current ticket price used for RPCh calculation. CTA Team will use this value as a beginning
+- Inputs from Rik:
+    - Look at the expected growth of the network
+    - Look at the current stakers and their staked token volume
+    - **0.0001 HOPR is the current ticket price used for RPCh calculation. CTA Team will use this value as a beginning**
 
 - Boundary conditions listed for budget/ticket-price calculation :
     - Total budget
@@ -70,9 +71,8 @@ Distribution Model
     - Linear (?) growth of status messages
     - Growth of RPCh traffic
     - Distribution of traffic (RPCh vs CT-dApp)
-		
-**    -> a model needs to be made to see how is is going to changes the reward for stake holders ?**
-
+        
+    **> a model needs to be made to see how is is going to changes the reward for stake holders**
 
 ## 2023-06-15 CTA Alignement with Luca
 _People present: Luca, Ben, Jean_
@@ -81,4 +81,7 @@ _People present: Luca, Ben, Jean_
     - we need multiple instance with a "master node" managing distribution of peers among the instances
 - (at the beginning) ct-nodes will be hosted at the same place (GCP for instance) which could lead to unexpected problems. We have to be prepared
 - We should add parameter in every possible place in the code implementation to be safer for the semi-automated mode
+- "semi-automated" feels.. off. Maybe calling "programmable-mode", "configurable-mode" for selling purpose would be better, nothing deeper changes
+- Need as much feedback loops as possible before going to the automated mode
+- Luca away until 6 July, we need to plan a follow-up meeting (July 11th around 10am possibly)
 - 
