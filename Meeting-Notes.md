@@ -91,4 +91,5 @@ _People present: Luca, Ben, Jean_
 - Does the aggregator node (master node) has to be alone ? **No**. *Let's keep that in mind.*
 - Design wise:
     - design without thinking of what MR2.0 is going to offer. Any need interface will be later added to match with MR2.0
-    - 
+    - user-stories to define the ct-dApp's features
+    - quick prototyping in Python to figure out some answers we need
