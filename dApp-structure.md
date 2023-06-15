@@ -6,7 +6,7 @@
 ### v2 (After Tino's input)
 <img src="https://github.com/hoprnet/ct-research/assets/61140535/02b25546-7e77-4c42-bff7-3dcf0cba4c6e"  width="75%" height="75%">
 
-Instructions to send messages to a node comes from the `EconomicHandler` which creates tasks in queue. Here's an implementation sample of such a task:
+Instructions to send messages to a node comes from the `EconomicHandler` which creates tasks in a queue. Here's an implementation sample for such a task:
 - On the `EconomicHandler` side
 ```python
 from celery import Celery
