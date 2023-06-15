@@ -4,4 +4,5 @@ This Wiki is meant to store all reflections, thinkings, meeting notes, requireme
 
 - [Distribution strategy](wiki/Distribution-strategy)
 - [Meeting notes](wiki/Meeting-Notes)
+- [dApp structure](wiki/dApp-structure)
 
