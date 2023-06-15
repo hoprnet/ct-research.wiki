@@ -84,4 +84,8 @@ _People present: Luca, Ben, Jean_
 - "semi-automated" feels.. off. Maybe calling "programmable-mode", "configurable-mode" for selling purpose would be better, nothing deeper changes
 - Need as much feedback loops as possible before going to the automated mode
 - Luca away until 6 July, we need to plan a follow-up meeting (July 11th around 10am possibly)
-- 
+- DevOps has nothing to do with the dApp logic. The gathering by the master node (in whatever form it will exist) can't be handled by DevOps.
+- Modifying ct instances parameters, gathering metrics and the handling of reward distribution should be separated for additional flexibility
+    - first step: some one will make the link manually between the gathering and reward distribution services for "semi-automated"
+    - second step: a program will make this link
+- Does the aggregator node (master node) has to be alone ? **No**. *Let's keep that in mind.*
