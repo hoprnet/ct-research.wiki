@@ -1,4 +1,30 @@
 ## 2023-06-15 Proposition
 
-<img src="https://github.com/hoprnet/ct-research/assets/61140535/4f089298-18cd-426f-ac93-b8524dca83b4"  width="100%" height="100%">
-<img src="https://github.com/hoprnet/ct-research/assets/61140535/789cd4b8-7dc0-46a3-b14d-271fd6e7bd4a"  width="100%" height="100%">
+### v1
+<img src="https://github.com/hoprnet/ct-research/assets/61140535/fd42714f-c6bc-4a63-bced-83db17fcc4a7"  width="75%" height="75%">
+
+### v2 (After Tino's input)
+<img src="https://github.com/hoprnet/ct-research/assets/61140535/02b25546-7e77-4c42-bff7-3dcf0cba4c6e"  width="75%" height="75%">
+
+Instructions to send messages to a node comes from the `EconomicHandler` which creates tasks in queue. Here's an implementation sample of such a task:
+- On the `EconomicHandler` side
+```python
+from celery import Celery
+
+app = Celery('tasks', broker='amqp://guest@localhost//')
+
+@app.task
+def send_1hop_messages(peer_id: str, count: float):
+    return await send_messages(peer_id, count)
+```
+- On the ct-dApp side:
+```python
+app = Celery('tasks', broker='amqp://guest@localhost//')
+
+def client():
+    res = send_1_hopr_message.delay("0xF7", 12)
+    return res
+
+def worker():
+    app.worker_main()
+```
