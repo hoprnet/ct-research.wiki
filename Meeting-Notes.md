@@ -74,7 +74,7 @@ Distribution Model
         
     **> a model needs to be made to see how is is going to changes the reward for stake holders**
 
-## 2023-06-15 CTA Alignement with Luca
+## 2023-06-15 CTA Alignement after kickoff
 _People present: Luca, Ben, Jean_
 - Agreement that 
     - semi-automated mode is the good step forward, and is a necessary breakpoint before going automatic
