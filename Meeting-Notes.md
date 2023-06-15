@@ -71,7 +71,7 @@ Distribution Model
     - Growth of RPCh traffic
     - Distribution of traffic (RPCh vs CT-dApp)
 		
-    -> a model needs to be made to see how is is going to changes the reward for stake holders ?
+**    -> a model needs to be made to see how is is going to changes the reward for stake holders ?**
 
 
 ## 2023-06-15 CTA Alignement with Luca
@@ -79,3 +79,6 @@ _People present: Luca, Ben, Jean_
 - Agreement that 
     - semi-automated mode is the good step forward, and is a necessary breakpoint before going automatic
     - we need multiple instance with a "master node" managing distribution of peers among the instances
+- (at the beginning) ct-nodes will be hosted at the same place (GCP for instance) which could lead to unexpected problems. We have to be prepared
+- We should add parameter in every possible place in the code implementation to be safer for the semi-automated mode
+- 
