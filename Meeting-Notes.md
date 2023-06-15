@@ -89,3 +89,6 @@ _People present: Luca, Ben, Jean_
     - first step: some one will make the link manually between the gathering and reward distribution services for "semi-automated"
     - second step: a program will make this link
 - Does the aggregator node (master node) has to be alone ? **No**. *Let's keep that in mind.*
+- Design wise:
+    - design without thinking of what MR2.0 is going to offer. Any need interface will be later added to match with MR2.0
+    - 
