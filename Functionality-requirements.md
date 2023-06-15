@@ -18,16 +18,16 @@ The first version of the ct-dApp is only concerned with a stable (i.e. ct-dApp i
 ## Features of the ct-dApp (implementation plan) 
 
 1. [ ] **Ping** 
-- [x] the ct-dApp pings each node and verifies that a given node is still available 
-- [x] only tries to ping peers that are available in theory (quality >= 0.2) 
-- [ ] determines a set of available nodes and outputs this as a metric to grafana 
-- [ ] determines a set of unavailable nodes and outputs this as a metric to grafana
+    - [x] the ct-dApp pings each node and verifies that a given node is still available 
+    - [x] only tries to ping peers that are available in theory (quality >= 0.2) 
+    - [ ] determines a set of available nodes and outputs this as a metric to grafana 
+    - [ ] determines a set of unavailable nodes and outputs this as a metric to grafana
 
 2. [ ] **Channel Management Strategy** 
-- [ ] open a payment channel to each node in the set of available nodes determined by **Ping** (opening a channel takes about 5 minutes)
-- [ ] create a set of nodes with open payment channels and output as a metric to grafana  
-- [ ] create a set of nodes where the opening of a payment channel failed and output as a metric to grafana 
--  [ ] fund the channel with amount **X**
+    - [ ] open a payment channel to each node in the set of available nodes determined by **Ping** (opening a channel takes about 5 minutes)
+    - [ ] create a set of nodes with open payment channels and output as a metric to grafana  
+    - [ ] create a set of nodes where the opening of a payment channel failed and output as a metric to grafana 
+    - [ ] fund the channel with amount **X**
 
 3. [ ] **Sending Strategy** 
 - The ct-dApp will exclusively use 1 HOP messages (send back to the host) to distribute messages. 1 HOP gives us maximum control which is crucial for the first instance of the ct-dApp. 
@@ -45,15 +45,15 @@ The first version of the ct-dApp is only concerned with a stable (i.e. ct-dApp i
 - The ct-dApp needs to be funded continuously. I.e. the ct-dApp can never run out of funds. 
 
 6. [ ] **DevOps Requirements** 
-- [ ] [Centralized monitoring](https://github.com/hoprnet/ct-research/issues/22)
-- [ ] [Create a containerized testing environment](https://github.com/hoprnet/ct-research/issues/23)
-- [ ] [Create a staging environment](https://github.com/hoprnet/ct-research/issues/24)
-- [ ] [Have a static number of instances automatically deployed from a selected branch](https://github.com/hoprnet/ct-research/issues/25)
-- [ ] [Create Alerts](https://github.com/hoprnet/ct-research/issues/27)
-- [ ] [Centralized logging](https://github.com/hoprnet/ct-research/issues/28)
+    - [ ] [Centralized monitoring](https://github.com/hoprnet/ct-research/issues/22)
+    - [ ] [Create a containerized testing environment](https://github.com/hoprnet/ct-research/issues/23)
+    - [ ] [Create a staging environment](https://github.com/hoprnet/ct-research/issues/24)
+    - [ ] [Have a static number of instances automatically deployed from a selected branch](https://github.com/hoprnet/ct-research/issues/25)
+    - [ ] [Create Alerts](https://github.com/hoprnet/ct-research/issues/27)
+    - [ ] [Centralized logging](https://github.com/hoprnet/ct-research/issues/28)
 
 7. [ ] **Backup Plan** 
-- [ ] [Implement a backup plan](https://github.com/hoprnet/ct-research/issues/37)
+    - [ ] [Implement a backup plan](https://github.com/hoprnet/ct-research/issues/37)
 
 ## Definition of DONE
 
