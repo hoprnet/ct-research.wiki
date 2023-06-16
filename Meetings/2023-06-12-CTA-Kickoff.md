@@ -2,12 +2,12 @@ _People present: Seb, Rik, Ben, Jean, Felix_
 Release plan:
 - Code freezing on 18th August implies ct-dApp tests possible from this date 
 
-What will the CTA do ?
+## What will the CTA do ?
 - Distribute rewards in semi-automated (generate list of recipients and amount -> airdrop), 
 - Then fully-automated (running unattended 24/7)
 - Substitute rewards for node runners (make the transition as smooth as possible)
 
-CTA requirements
+## CTA requirements
 1. Documentation Monte Rosa 2.0 (staking contract implementation)
 - Features are changing fast (Ben mentioned his “working” solution on Monte Rosa 1.0 that went down as MR1.0 code changed fast)
 - Seb propose that what CTA needs in API documentation / routing specification precisely
@@ -22,7 +22,7 @@ CTA requirements
 -> estimate reward with distribution model
 -> define who is eligible for reward through CTA
 
-Staking season 7 Status Quo
+## Staking season 7 Status Quo
 - reward based on stake at 1.25% + NFT boost
 - NFT boost vanishes on 09.09.2023
 - new parameter for distribution based on distribution of reward on SS7
@@ -34,7 +34,7 @@ Staking season 7 Status Quo
 - Mean wxHOPR reward mean is 3’000, median at 312
 - New model should fit to these distributions
 
-Distribution Model
+## Distribution Model
 - To ensure smooth distribution (to calculate expected rewards, assess smoothness, calculate throughput) 
 - Model based on budget and ticket price. Wining probability also included. Set to 100% for the moment. May change later when the model will be used based on the rewards distributed with new strategy to reduce rewards volume.
 	 		```expect_rewards = prob(stake) * total_ct_dapp_ouput * ticket_price * ticket_winning_probability```
