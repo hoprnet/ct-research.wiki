@@ -3,7 +3,8 @@
 ### v1
 <img src="https://github.com/hoprnet/ct-research/assets/61140535/fd42714f-c6bc-4a63-bced-83db17fcc4a7"  width="75%" height="75%">
 
-### v2 (After Tino's input)
+### v2
+*Comment: First inputs and propositions from Tino*
 <img src="https://github.com/hoprnet/ct-research/assets/61140535/c2bfacd3-1030-42cf-bac9-8cdf40791121"  width="75%" height="75%">
 
 Instructions to send messages to a node comes from the `EconomicHandler` which creates tasks in a queue. Here's an implementation sample for such a task:
@@ -28,3 +29,9 @@ def client():
 def worker():
     app.worker_main()
 ```
+
+### v3
+*Comment: Added a queue from ct instances and `EconomicHandler` to deals with undelivered messages*
+<img src="https://github.com/hoprnet/ct-research/assets/61140535/54f545fa-6837-4835-b37b-ac50a07871d6"  width="75%" height="75%">
+
+
