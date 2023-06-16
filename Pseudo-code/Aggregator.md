@@ -1,0 +1,1 @@
+This page contains pseudo-code that describes how an `Aggregator` works, and it's relations to the other elements of the dApp.

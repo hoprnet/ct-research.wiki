@@ -1,0 +1,1 @@
+This page contains pseudo-code that describes how a `Task` is defined, and it's relations to the other elements of the dApp.

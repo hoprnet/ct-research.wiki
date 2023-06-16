@@ -1,0 +1,1 @@
+This page contains pseudo-code that describes how a `NetWatcher` works, and it's relations to the other classes.
