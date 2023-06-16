@@ -32,6 +32,4 @@ def worker():
 
 ### v3
 *Comment: Added a queue from ct instances and `EconomicHandler` to deals with undelivered messages*
-<img src="https://github.com/hoprnet/ct-research/assets/61140535/54f545fa-6837-4835-b37b-ac50a07871d6"  width="75%" height="75%">
-
-
+<img src="https://github.com/hoprnet/ct-research/assets/61140535/dee7f8be-2b9c-47a6-8569-1359fd2e1d64"  width="75%" height="75%">
