@@ -5,4 +5,5 @@
 * Meetings
     * [Meetings notes](wiki/Meeting-notes)
     * [2023.06.12 CTA Kickoff](wiki/2023-06-12-CTA-Kickoff)
+    * [2023.06.15 CTA Structure presentation](wiki/2023-06-15-Structure_presentation)
 * [Possible problems](wiki/Possible-problems)
