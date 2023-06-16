@@ -4,5 +4,5 @@
 * [Functionality requirements](Functionality-requirements)
 * Meetings
     * [Meetings notes](wiki/Meeting-notes)
-    * [2023-06-12 CTA Kickoff](wiki/2023-06-12 CTA Kickoff)
+    * [2023.06.12 CTA Kickoff](wiki/2023-06-12-CTA-Kickoff)
 * [Possible problems](wiki/Possible-problems)
