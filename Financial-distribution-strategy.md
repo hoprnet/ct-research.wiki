@@ -1,4 +1,21 @@
-# Expected Rewards
+# Financial Distribution Model
+
+The financial distribution model calculates the reward that a node runner can expect given a budget that last for a given period of time. The distribution model defines relationships between the following parameters: 
+
+- total budget (in HOPR) for a given time period
+- RPCh ticket price
+- Number of packets the CT-dApp needs to output per second
+- APY for node operators (for various sizes of nodes)
+- Number of deployed CT-dApp instances
+- Number of node runners  
+
+Furthermore, the model allows to: 
+
+- incentivize node runners with a low stake to stake more 
+- incentivize node runners with a high stake to split their stake between multiple nodes 
+- define a threshold that defines whether the stake of a node runner should be considered as high or low 
+
+## Expected Rewards
 
 The following function $r(x_i)$ calculates the expected reward for a given stake $x_i \in \mathbb{R}^{+}$ of node runner $i$: 
 
@@ -84,11 +101,3 @@ The above example implies a budget of $1$ HOPR token ($100 \cdot 0.01$) that the
 
 **APY:**
 In this example, the expected rewards imply an APY of 12% for each of the 3 node runners.   
-
-# Definition of Done 
-
-1. [x] Decide whether communication between different ct instances is in scope or not.
-2. [x] Present the distribution strategy to HOPR and get the confirmation to implement it. Parameters can be changed at any point in time.  
-3. [ ] Write a function that takes a dictionary of peer id's (keys) and their respective stake (value) as an input. For example, this could be the list of peer id's that are available (using ping) and where the ct-dapp has an open payment channel to. This needs to be decided. The function should output a dictionary of peer id's as keys with their transformed stake and probability as values.
-4. [ ] Integrate the function into the ct-dapp 
-5. [ ] The resulting probability distribution should be made available as a metric through Grafana.
