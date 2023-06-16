@@ -3,7 +3,7 @@ All the pseudo codes in the following sections are defined in line with the vers
 <img src="https://github.com/hoprnet/ct-research/assets/61140535/3475cf34-affc-423f-b604-e0a9a9d44b91"  width="75%" height="75%">
 
 ## Content
-- [NetWatcher](wiki/NetWatcher)
-- [Aggregator](wiki/Aggregator)
-- [EconomicHandler](wiki/EconomicHandler)
-- [Tasks](wiki/Tasks)
+- [NetWatcher](NetWatcher)
+- [Aggregator](Aggregator)
+- [EconomicHandler](EconomicHandler)
+- [Tasks](Tasks)
