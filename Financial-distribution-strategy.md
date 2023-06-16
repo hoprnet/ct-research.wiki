@@ -71,7 +71,7 @@ $$
 Note that $t$ denotes the budget timeframe in **month**. For example, a two weeks budget implies that $t=0.5$. The following equation calculate the number of messages per second that a single ct-dApp instance must output:
 
 $$
-\textit{MesPerSec} = \frac{\text{CtOutput}_t}{\frac{t}{30\cdot24\cdot60\cdot60}}
+\text{MesPerSec} = \frac{\text{CtOutput}_t}{t\cdot30\cdot24\cdot60\cdot60}
 $$
 
 ## Annual Percentage Yield (APY) Calculation 
