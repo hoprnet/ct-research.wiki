@@ -6,7 +6,7 @@
   * [Pseudo-code](wiki/Pseudo-code)
     * [NetWatcher](wiki/NetWatcher)
     * [Aggregator](wiki/Aggregator)
-    * [EconomicHandler](wiki/EconomicHandler)
+    * [EconomicHandler](wiki/Economic-handler)
     * [Tasks](wiki/Tasks)
 * Meetings
   * [2023.06.12 CTA Kickoff](wiki/2023.06.12-CTA-Kickoff)
