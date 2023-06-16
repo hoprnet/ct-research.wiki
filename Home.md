@@ -6,7 +6,7 @@ This Wiki is meant to store all reflections, thinkings, meeting notes, requireme
 - [Functionality requirements](wiki/Functionality-requirements)
 - [Financial distribution strategy](wiki/Financial-distribution-strategy)
 - [dApp structure](wiki/dApp-structure)
-- [Possible problems](wiki/Possible problems)
+- [Possible problems](wiki/Possible-problems)
 
 # Admin
 - [Meeting notes](wiki/Meeting-Notes)
