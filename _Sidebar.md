@@ -1,4 +1,4 @@
-* [Home](wiki/Home)
+* [Home](Home)
 * Conception
   * [dApp structure](dApp-structure)
   * [Financial distribution strategy](Financial-distribution-strategy)
