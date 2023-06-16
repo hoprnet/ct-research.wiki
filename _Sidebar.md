@@ -5,7 +5,7 @@
   * [Functionality requirements](wiki/Functionality-requirements)
   * [Pseudo-code](wiki/Pseudo-code)
     * [NetWatcher](wiki/NetWatcher)
-    * [Aggregator](wiki/Aggregator)
+    * [Aggregator](wiki/Agg)
     * [EconomicHandler](wiki/Economic-handler)
     * [Tasks](wiki/Tasks)
 * Meetings
