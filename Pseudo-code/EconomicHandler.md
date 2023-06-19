@@ -3,7 +3,7 @@ This page contains pseudo-code that describes how the `EconomicHandler` works, a
 ## Functionality requirements 
  
 - reads metrics from the `metricDB` (metrics will be mocked until DB is ready)
-- wakes-up only a specified number of times per day
+- wakes-up and runs only a specified number of times per day
 - reads parameters used for the economic model from a parameters.txt file 
 - requests the network topology from the api endpoint 
 - uses node peer_id, safe_address, safe_stake to calculate the probability for a node to receive ct according to the economic model 
@@ -69,4 +69,26 @@ metrics_dict = {
         }
     }
 }
+```
+### 2. EconomicHandler wakes-up and runs only a specified number of times per day
+
+```python 
+import time
+
+def script_logic():
+    # Your script's logic goes here
+    print("Executing script...")
+
+def execute_script(num_executions):
+    interval_seconds = 60 * 60 * 24 // num_executions
+
+    for i in range(num_executions):
+        script_logic()
+        time.sleep(interval_seconds)
+
+# Specify the number of times the script should execute per day
+num_executions_per_day = 5
+
+# Execute the script
+execute_script(num_executions_per_day)
 ```
