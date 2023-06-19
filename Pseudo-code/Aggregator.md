@@ -13,5 +13,5 @@ The purpose of this instance is to create a set of unique peers that are current
   
 
 ## Unit tests 
-- test execution logic of the Netwatcher while receiving data
+- test execution logic of the Aggregator while receiving data
 - test writing in the database
