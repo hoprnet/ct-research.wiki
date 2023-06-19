@@ -18,7 +18,7 @@ The Aggregator instance will not know how many NetWatcher's instances are deploy
 - test writing in the database
 
 ## Logic for breaking connection conflicts
-- create list of unique peers (`[0x12, 0xFA, 0x55, ...]') from gathered lists
+- create list of unique peers (`[0x12, 0xFA, 0x55, ...]`) from gathered lists
 - for each peer in unique list
     - extract all occurrences of this peer from the gathered lists with associated metrics
     - only keep the occurrence that fulfills a specified metric condition (f.e. min(latency))
