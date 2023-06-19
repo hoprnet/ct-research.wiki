@@ -148,7 +148,7 @@ node_dict = {
 ```
 ### 5. Calculate the probability distribution for a node to receive ct 
 
-This step implements the economic model. To make the calculation the economic model uses the link between a node's `peer_id`, `safe_address` and `safe_stake`. The function takes the parameters from the parameters file and the probability distribution for nodes receiving ct. 
+This step implements the [economic model](https://github.com/hoprnet/ct-research/wiki/Financial-distribution-strategy). To make the calculation the economic model uses the link between a node's `peer_id`, `safe_address` and `safe_stake`. The function takes the parameters from the parameters file and the probability distribution for nodes receiving ct. 
 
 ### 6. Outputs the expected reward distribution as a .csv file
  
