@@ -148,7 +148,7 @@ node_dict = {
 
 This step implements the economic model. To make the calculation the economic model uses the link between a nodes `peer_id`, `safe_address` and `safe_stake`. 
 
-6. Creates tasks for `Netwatchers` that are added to the celery out-queue using the probability distribution 
+### 6. Creates tasks for `Netwatchers` that are added to the celery out-queue using the probability distribution 
 
 ```python
 import random
