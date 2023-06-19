@@ -7,6 +7,7 @@ The purpose of this instance is to create a set of unique peers that are current
 
 ## Functionality requirements 
 - runs continuously with as little interruptions as possible
+- provide HTTP POST route for receiving data
 - waits for NetWatcher to send their updated list
 - breaks connection conflicts (may be based on smallest latency)
 - writes in `metricDB` the list of peers, their NetWatcher IPs, and various metrics (values will be mocked until DB is ready)
@@ -17,7 +18,9 @@ The Aggregator instance will not know how many NetWatcher's instances are deploy
 - test execution logic of the Aggregator while receiving data
 - test writing in the database
 
-## Logic for breaking connection conflicts
+## Implementation snippets
+ 
+### Logic for breaking connection conflicts
 - create list of unique peers (`[0x12, 0xFA, 0x55, ...]`) from gathered lists
 - for each peer in unique list
     - extract all occurrences of this peer from the gathered lists with associated metrics
@@ -38,6 +41,18 @@ def break_conflicts(unique_peer_list: list of peer_id, all_peers: list of (nw_id
 
     return conflicts_free
 ```
-        
+
+### HTTP implementation
+```python
+import requests
+
+url = 'aws.randomroute.hoprnet/ct/financial_distribution/aggregator/send_list'
+json_object = {'peer_list': [[0xF4, 121ms], [0xA9, 54ms]]}
+
+x = requests.post(url, json=json_object)
+
+print(x.text)
+```
+
         
 
