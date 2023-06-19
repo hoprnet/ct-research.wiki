@@ -6,11 +6,14 @@ This page contains pseudo-code that describes how a `NetWatcher` works, and it's
 The purpose of this instance is to ping all the available peers around it, gather some metrics that could help to analyse the network, and create channels between each visible peer and itself.
 
 ## Functionality requirements 
-Multiple identical instances needs to run simultaneously and does the following tasks:
+Multiple identical instances needs to run simultaneously. Each of them have no idea of the others existing. They all perform the same tasks:
 - `gather_peers()` and retrieves (at least) the connection latency
 - opens channels to its connected peer
-- every XXmin, its peer list is transmitted to the Aggregator, and the list is wiped out.
-- watch a Celery Queue and execute tasks stored there
+- every `param_delay` minutes, its peer list is transmitted to the Aggregator, and the list is wiped out.
+- execute tasks stored in a Celery Queue (send messages to peers)
+- generate tasks in a Celery Queue (store successful/unsuccessful tasks)
 
 ## Unit tests 
 - test execution logic
+- test react to Celery queue's tasks
+- test create Celery tasks
