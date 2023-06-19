@@ -150,7 +150,7 @@ node_dict = {
 
 ### 6. Blacklist node addresses that are available but not elidgible for rewards
 
-We want to have the ability to exclude addresses from the reward distribution. For example, we want to exclude RPCh nodes or other HOPR controlled nodes , for example the netwatchers or the EconomicHandler node itself to reduce their workload. 
+We want to have the ability to exclude addresses from the reward distribution. For example, we want to exclude RPCh nodes or other HOPR controlled nodes, for example the netwatchers or the EconomicHandler node itself, to reduce their workload. 
 
 ### 5. Calculate the probability distribution for a node to receive ct 
 
