@@ -1,4 +1,4 @@
-This page contains pseudo-code that describes how the `EconomicHandler` works, and it's relations to the other elements of the dApp. The `EconomicHandler` is a python script `economic_handler.py` that runs on top of a **hoprd node**.  
+This page contains pseudo-code that describes how the `EconomicHandler` works, and it's relations to the other elements of the dApp. The `EconomicHandler` is a python script `economic_handler.py` that runs on top of a `hoprd node`.  
 
 ## Functionality requirements 
 
