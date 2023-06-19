@@ -110,7 +110,9 @@ def read_parameters(file_path):
 parameters = read_parameters('parameters.ini')
 ```
 
-4. Requests the network topology from the api endpoint
+### 4. Requests the network topology from the api endpoint and generate the output dictionary 
+
+Note that the output dictionary should establish the link between a nodes `peer_id`, the `safe_address` and `safe_stake`
 
 a.) Request the network topology from the network topology api endpoint 
 
