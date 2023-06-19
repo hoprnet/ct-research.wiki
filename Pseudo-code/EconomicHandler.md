@@ -20,7 +20,7 @@ This page contains pseudo-code that describes how the `EconomicHandler` works, a
 
 ## Implementation Logic 
 
-### 1. Reads metrics from the `metricDB`
+### 1. Reads metrics from the metricDB
 ```python
 import psycopg2
 
