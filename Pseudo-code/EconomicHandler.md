@@ -178,3 +178,29 @@ def determine_netwatcher_task(probability_distribution):
 ### 7. Outputs the expected reward distribution as a .csv file
  
 We calculate the expected reward distribution for the given set of nodes and a given timeframe and outputs this as an `[Current Timestamp]_expected_rewards.csv`file each time the `economic_handler.py` script executes.
+
+### 8. Reads the task distribution from the celery in-queue
+
+Here we read the celery in-queue to gather tasks that failed. 
+
+```python
+from celery import Celery
+
+app = Celery('netwatchers', broker='pyamqp://guest@localhost//')
+
+def read_task_result(task_id):
+    """Reads the result of a Celery task from the queue."""
+    result = app.AsyncResult(task_id)
+    
+    if result.ready():
+        task_result = result.result
+        print(f"Task result: {task_result}")  # Process the task result
+    else:
+        print("Task is not ready yet")  # Task is still pending or in progress
+
+# Specify the task ID to read from the queue
+task_id = "12345"
+
+# Read the task result
+read_task_result(task_id)
+```
