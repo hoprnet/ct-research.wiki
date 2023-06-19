@@ -3,12 +3,12 @@ This page contains pseudo-code that describes how the `EconomicHandler` works, a
 ## Functionality requirements 
 
 - wakes-up only a specified number of times per day 
-- reads metrics from the **metricDB** (metrics will be mocked until DB is ready)
+- reads metrics from the `metricDB` (metrics will be mocked until DB is ready)
 - reads parameters used for the economic model from a parameters.txt file 
 - requests the network topology from the api endpoint 
 - uses node peer_id, safe_address, safe_stake to calculate the probability for a node to receive ct according to the economic model 
-- creates tasks for **Netwatchers** that are added to the celery out-queue using the probability distribution 
-- calculates the expected reward distribution for the given set of nodes and a given timeframe. Outputs this as an `[Current Timestamp]_expected_rewards.csv each time the `economic_handler.py` script executes. 
+- creates tasks for `Netwatchers` that are added to the celery out-queue using the probability distribution 
+- calculates the expected reward distribution for the given set of nodes and a given timeframe. Outputs this as an `[Current Timestamp]_expected_rewards.csv` each time the `economic_handler.py` script executes. 
 - reads the task distribution from the celery in-queue 
 - stores metrics in the `rewardDB`
   
