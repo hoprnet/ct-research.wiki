@@ -4,7 +4,7 @@ This page contains pseudo-code that describes how the `EconomicHandler` works, a
  
 - reads metrics from the `metricDB` (metrics will be mocked until DB is ready)
 - wakes-up and runs only a specified number of times per day
-- reads parameters used for the economic model from a parameters.txt file 
+- reads parameters used for the economic model from a parameters file 
 - requests the network topology from the api endpoint 
 - uses node peer_id, safe_address, safe_stake to calculate the probability for a node to receive ct according to the economic model 
 - creates tasks for `Netwatchers` that are added to the celery out-queue using the probability distribution 
@@ -95,10 +95,12 @@ num_executions_per_day = 5
 execute_script(num_executions_per_day)
 ```
 
-### 3. Reads parameters and equationsused in the economic model from a parameters.txt file. 
+### 3. Reads parameters and equationsused in the economic model from a parameters file. 
 
 We store parameters and equations in a separate file as it allows us to configure and modify them without modifying the code itself.
 ```python
+import configparser
+
 def read_parameters(file_path):
     config = configparser.ConfigParser()
     config.read(file_path)
