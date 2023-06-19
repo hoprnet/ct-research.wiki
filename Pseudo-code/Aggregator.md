@@ -43,16 +43,7 @@ def break_conflicts(unique_peer_list: list of peer_id, all_peers: list of (nw_id
 ```
 
 ### HTTP implementation
-```python
-import requests
-
-url = 'aws.randomroute.hoprnet/ct/financial_distribution/aggregator/send_list'
-json_object = {'peer_list': [[0xF4, 121ms], [0xA9, 54ms]]}
-
-x = requests.post(url, json=json_object)
-
-print(x.text)
-```
+Usage of [Sanic](https://sanic.dev/en/) library for its scalability and asynchronous non-blocking i/o.
 
         
 
