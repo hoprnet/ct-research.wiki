@@ -6,7 +6,7 @@ This page contains pseudo-code that describes how the `EconomicHandler` works, a
 - wakes-up and runs only a specified number of times per day
 - reads parameters used for the economic model from a parameters file 
 - requests the network topology from the api endpoint
-- uses node peer_id, safe_address, safe_stake to calculate the probability for a node to receive ct according to the economic model 
+- implements the economic model and outputs the probability for a node to receive ct.  
 - creates tasks for `Netwatchers` that are added to the celery out-queue using the probability distribution 
 - calculates the expected reward distribution for the given set of nodes and a given timeframe. Outputs this as an `[Current Timestamp]_expected_rewards.csv` each time the `economic_handler.py` script executes. 
 - reads the task distribution from the celery in-queue 
@@ -144,3 +144,6 @@ node_dict = {
     }
 }
 ```
+### 5. Calculate the probability distribution for a node to receive ct 
+
+This step implements the economic model. To make the calculation the economic model uses the link between a nodes peer_id, safe_address and safe_stake. 
