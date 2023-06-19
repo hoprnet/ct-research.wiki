@@ -5,7 +5,7 @@ This page contains pseudo-code that describes how the `EconomicHandler` works, a
 - reads metrics from the `metricDB` (metrics will be mocked until DB is ready)
 - wakes-up and runs only a specified number of times per day
 - reads parameters used for the economic model from a parameters file 
-- requests the network topology from the api endpoint 
+- requests the network topology from the api endpoint
 - uses node peer_id, safe_address, safe_stake to calculate the probability for a node to receive ct according to the economic model 
 - creates tasks for `Netwatchers` that are added to the celery out-queue using the probability distribution 
 - calculates the expected reward distribution for the given set of nodes and a given timeframe. Outputs this as an `[Current Timestamp]_expected_rewards.csv` each time the `economic_handler.py` script executes. 
@@ -108,4 +108,37 @@ def read_parameters(file_path):
     return parameters
 
 parameters = read_parameters('parameters.ini')
+```
+
+4. Requests the network topology from the api endpoint
+
+a.) Request the network topology from the network topology api endpoint 
+
+```python
+async def channel_topology():
+    """Retrieves the channel topology of the monte rosa network"""
+    node = wrapper.HoprdAPI(api_url, api_token)
+    response = await node.get_channel_topology(True)
+    response_text = response.text
+
+    return response_text
+```
+
+b.) Create the following output using the channel topology api endpoint 
+
+```python
+node_dict = {
+    "peer_id1": {
+        "safe_address": "0x1234567890abcdef",
+        "safe_stake": 1000
+    },
+    "peer_id2": {
+        "safe_address": "0xabcdef1234567890",
+        "safe_stake": 500
+    },
+    "peer_id3": {
+        "safe_address": "0x0987654321fedcba",
+        "safe_stake": 2000
+    }
+}
 ```
