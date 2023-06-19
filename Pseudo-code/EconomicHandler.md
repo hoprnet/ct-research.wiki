@@ -7,6 +7,7 @@ This page contains pseudo-code that describes how the `EconomicHandler` works, a
 - The `EconomicHandler` runs only a specified number of times per day
 - Read parameters and equations used for the economic model from a parameters file 
 - Request the network topology from the api endpoint
+- Blacklist node addresses that are available but not elidgible for rewards
 - Calculate the probability distribution for a node to receive ct
 - Output the expected reward distribution as a .csv file  
  
@@ -146,6 +147,11 @@ node_dict = {
     }
 }
 ```
+
+### 6. Blacklist node addresses that are available but not elidgible for rewards
+
+We want to have the ability to exclude addresses from the reward distribution. For example, we want to exclude RPCh nodes or other HOPR controlled nodes , for example the netwatchers or the EconomicHandler node itself to reduce their workload. 
+
 ### 5. Calculate the probability distribution for a node to receive ct 
 
 This step implements the [economic model](https://github.com/hoprnet/ct-research/wiki/Financial-distribution-strategy). To make the calculation the economic model uses the link between a node's `peer_id`, `safe_address` and `safe_stake`. The function takes the parameters from the parameters file and the probability distribution for nodes receiving ct. 
