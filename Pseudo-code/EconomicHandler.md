@@ -148,19 +148,19 @@ node_dict = {
 }
 ```
 
-### 6. Blacklist node addresses that are available but not elidgible for rewards
+### 5. Blacklist node addresses that are available but not elidgible for rewards
 
 We want to have the ability to exclude addresses from the reward distribution. For example, we want to exclude RPCh nodes or other HOPR controlled nodes, for example the netwatchers or the EconomicHandler node itself, to reduce their workload. 
 
-### 5. Calculate the probability distribution for a node to receive ct 
+### 6. Calculate the probability distribution for a node to receive ct 
 
 This step implements the [economic model](https://github.com/hoprnet/ct-research/wiki/Financial-distribution-strategy). To make the calculation the economic model uses the link between a node's `peer_id`, `safe_address` and `safe_stake`. The function takes the parameters from the parameters file and the probability distribution for nodes receiving ct. 
 
-### 6. Outputs the expected reward distribution as a .csv file
+### 7. Outputs the expected reward distribution as a .csv file
  
 We calculate the expected reward distribution for the given set of nodes and a given timeframe and outputs this as an `[Current Timestamp]_expected_rewards.csv`file each time the `economic_handler.py` script executes.
 
-### 7. Creates tasks for Netwatchers that are added to the celery out-queue using the probability distribution 
+### 8. Creates tasks for Netwatchers that are added to the celery out-queue using the probability distribution 
 
 ```python
 import random
@@ -187,7 +187,7 @@ def determine_netwatcher_task(probability_distribution):
     return peer_id
 ```
 
-### 8. Reads the task distribution from the celery in-queue
+### 9. Reads the task distribution from the celery in-queue
 
 Here we read the celery in-queue to gather tasks that failed. 
 
@@ -212,7 +212,7 @@ task_id = "12345"
 # Read the task result
 read_task_result(task_id)
 ```
-### 9. Store metrics in the reward database 
+### 10. Store metrics in the reward database 
 
 ```python 
 import psycopg2
