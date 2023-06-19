@@ -1,30 +1,30 @@
-This page contains pseudo-code that describes how the `EconomicHandler` works, and it's relations to the other elements of the dApp. The `EconomicHandler` is a python script `economic_handler.py` that runs on top of a `hoprd node`.  
+This page contains pseudo-code that describes how the `EconomicHandler` works, and it's relations to the other elements of the CT-dApp. The `EconomicHandler` is a python script `economic_handler.py` that runs as a side-car to a `hoprd_node`.  
 
 ## Functionality requirements 
 
 ### Requirements for the semi-automated mode  
-- Reads metrics from the `metricDB` (metrics will be mocked until DB is ready)
-- Wakes-up and runs only a specified number of times per day
-- Reads parameters used for the economic model from a parameters file 
-- Requests the network topology from the api endpoint
-- Implements the economic model and outputs the probability for a node to receive ct.
-- Outputs the expected reward distribution as an .csv file  
+- Read metrics from the `metricDB` (metrics will be mocked until DB is ready)
+- The `EconomicHandler` runs only a specified number of times per day
+- Read parameters and equations used for the economic model from a parameters file 
+- Request the network topology from the api endpoint
+- Calculate the probability distribution for a node to receive ct
+- Output the expected reward distribution as a .csv file  
  
 ### Additional requirements for the fully-automated mode  
-- Creates tasks for `Netwatchers` that are added to the celery out-queue using the probability distribution
-- Reads the task distribution from the celery in-queue 
-- Stores metrics in the `rewardDB`
+- Create tasks for `Netwatchers` that are added to the celery out-queue using the probability distribution
+- Read the task distribution of failed executions from the celery in-queue 
+- Store metrics in the `rewardDB`
   
 ## Unit tests 
 
 - test execution logic of the economic handler
 - test the topology api endpoint 
 
-## Implementation Logic 
+## Implementation
 
 ### 1. Read metrics from the metricDB (metrics will be mocked until DB is ready)
 
-#### a. Reads metrics from the metricDB
+#### a. Read metrics from the metricDB
 ```python
 import psycopg2
 
@@ -72,15 +72,15 @@ metrics_dict = {
     }
 }
 ```
-### 2. EconomicHandler wakes-up and runs only a specified number of times per day
+### 2. EconomicHandler runs only a specified number of times per day
 
-The `EconomicHandler` runs a fixed number of times per day as it needs to wait for the execution of jobs by the `netwatchers` before it wakes-up and starts an iteration.  
+The `EconomicHandler` runs a fixed number of times per day as it needs to wait for the execution of jobs by the `netwatchers` before it wakes-up and starts an iteration. Furthermore, we might not need to update in continuous time in the short term as users do not have the tools to re-stake earned rewards continuously.  
 
 ```python 
 import time
 
 def script_logic():
-    # Your script's logic goes here
+    # Script's logic
     print("Executing script...")
 
 def execute_script(num_executions):
@@ -91,13 +91,13 @@ def execute_script(num_executions):
         time.sleep(interval_seconds)
 
 # Specify the number of times the script should execute per day
-num_executions_per_day = 5
+num_executions_per_day = some_number
 
 # Execute the script
 execute_script(num_executions_per_day)
 ```
 
-### 3. Reads parameters and equationsused in the economic model from a parameters file. 
+### 3. Read parameters and equations used in the economic model from a parameters file. 
 
 We store parameters and equations in a separate file as it allows us to configure and modify them without modifying the code itself.
 ```python
@@ -106,7 +106,7 @@ import configparser
 def read_parameters(file_path):
     config = configparser.ConfigParser()
     config.read(file_path)
-    parameters = dict(config['DEFAULT'])  # Assumes the parameters are stored under the 'DEFAULT' section
+    parameters = dict(config['DEFAULT'])
     return parameters
 
 parameters = read_parameters('parameters.ini')
@@ -114,7 +114,7 @@ parameters = read_parameters('parameters.ini')
 
 ### 4. Requests the network topology from the api endpoint and generates the output dictionary 
 
-Note that the output dictionary should establish the link between a nodes `peer_id`, the `safe_address` and `safe_stake`
+Note that the output dictionary should establish the link between a node's `peer_id`, the `safe_address` and `safe_stake`
 
 a.) Request the network topology from the network topology api endpoint 
 
@@ -148,9 +148,13 @@ node_dict = {
 ```
 ### 5. Calculate the probability distribution for a node to receive ct 
 
-This step implements the economic model. To make the calculation the economic model uses the link between a nodes `peer_id`, `safe_address` and `safe_stake`. 
+This step implements the economic model. To make the calculation the economic model uses the link between a node's `peer_id`, `safe_address` and `safe_stake`. The function takes the parameters from the parameters file and the probability distribution for nodes receiving ct. 
 
-### 6. Creates tasks for Netwatchers that are added to the celery out-queue using the probability distribution 
+### 6. Outputs the expected reward distribution as a .csv file
+ 
+We calculate the expected reward distribution for the given set of nodes and a given timeframe and outputs this as an `[Current Timestamp]_expected_rewards.csv`file each time the `economic_handler.py` script executes.
+
+### 7. Creates tasks for Netwatchers that are added to the celery out-queue using the probability distribution 
 
 ```python
 import random
@@ -176,10 +180,6 @@ def determine_netwatcher_task(probability_distribution):
     app.send_task('netwatcher_queue', args=[peer_id])
     return peer_id
 ```
-
-### 7. Outputs the expected reward distribution as a .csv file
- 
-We calculate the expected reward distribution for the given set of nodes and a given timeframe and outputs this as an `[Current Timestamp]_expected_rewards.csv`file each time the `economic_handler.py` script executes.
 
 ### 8. Reads the task distribution from the celery in-queue
 
