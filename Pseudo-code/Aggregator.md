@@ -7,7 +7,7 @@ The purpose of this instance is to create a set of unique peers that are current
 
 ## Functionality requirements 
 - runs continuously with as little interruptions as possible
-- provide HTTP POST route for receiving data
+- provide HTTP POST route for receiving data (Authentication not necessary, as firewall can block traffic from outside)
 - waits for NetWatcher to send their updated list
 - breaks connection conflicts (may be based on smallest latency)
 - writes in `metricDB` the list of peers, their NetWatcher IPs, and various metrics (values will be mocked until DB is ready)
