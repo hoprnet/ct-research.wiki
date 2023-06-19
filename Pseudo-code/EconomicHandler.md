@@ -1,9 +1,9 @@
 This page contains pseudo-code that describes how the `EconomicHandler` works, and it's relations to the other elements of the dApp. The `EconomicHandler` is a python script `economic_handler.py` that runs on top of a `hoprd node`.  
 
 ## Functionality requirements 
-
-- wakes-up only a specified number of times per day 
+ 
 - reads metrics from the `metricDB` (metrics will be mocked until DB is ready)
+- wakes-up only a specified number of times per day
 - reads parameters used for the economic model from a parameters.txt file 
 - requests the network topology from the api endpoint 
 - uses node peer_id, safe_address, safe_stake to calculate the probability for a node to receive ct according to the economic model 
