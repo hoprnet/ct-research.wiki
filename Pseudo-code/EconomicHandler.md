@@ -186,7 +186,7 @@ Here we read the celery in-queue to gather tasks that failed.
 ```python
 from celery import Celery
 
-app = Celery('netwatchers', broker='pyamqp://guest@localhost//')
+app = Celery('netwatchers', broker='something//guest@localhost//')
 
 def read_task_result(task_id):
     """Reads the result of a Celery task from the queue."""
