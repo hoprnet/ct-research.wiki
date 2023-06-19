@@ -204,3 +204,52 @@ task_id = "12345"
 # Read the task result
 read_task_result(task_id)
 ```
+### 9. Store metrics in the reward database 
+
+```python 
+import psycopg2
+
+def write_to_database(data):
+    """Writes a record to a PostgreSQL database."""
+    # Connect to the PostgreSQL database
+    conn = psycopg2.connect(
+        host="your_host",
+        port="your_port",
+        database="your_database",
+        user="your_username",
+        password="your_password"
+    )
+
+    try:
+        # Create a cursor object to execute SQL queries
+        cursor = conn.cursor()
+
+        # Define the SQL query to insert the data into the table
+        query = "INSERT INTO table_name (column1, column2) VALUES (%s, %s)"
+
+        # Execute the SQL query with the corresponding values
+        cursor.execute(query, (data['value1'], data['value2']))
+
+        # Commit the changes to the database
+        conn.commit()
+        print("Record successfully written to the database.")
+
+    except (Exception, psycopg2.Error) as error:
+        print("Error writing record to the database:", error)
+
+    finally:
+        # Close the cursor and database connection
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
+
+# Example usage: Data to be written
+data = {
+    'value1': 'Hello',
+    'value2': 'World'
+}
+
+# Write the data to the database
+write_to_database(data)
+```
