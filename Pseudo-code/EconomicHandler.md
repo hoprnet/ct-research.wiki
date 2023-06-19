@@ -1,18 +1,20 @@
 This page contains pseudo-code that describes how the `EconomicHandler` works, and it's relations to the other elements of the dApp. The `EconomicHandler` is a python script `economic_handler.py` that runs on top of a `hoprd node`.  
 
 ## Functionality requirements 
- 
+
+### Requirements for the semi-automated mode  
 - Reads metrics from the `metricDB` (metrics will be mocked until DB is ready)
 - Wakes-up and runs only a specified number of times per day
 - Reads parameters used for the economic model from a parameters file 
 - Requests the network topology from the api endpoint
-- Implements the economic model and outputs the probability for a node to receive ct.  
-- Creates tasks for `Netwatchers` that are added to the celery out-queue using the probability distribution 
-- Outputs the expected reward distribution as an .csv file 
+- Implements the economic model and outputs the probability for a node to receive ct.
+- Outputs the expected reward distribution as an .csv file  
+ 
+### Additional requirements for the fully-automated mode  
+- Creates tasks for `Netwatchers` that are added to the celery out-queue using the probability distribution
 - Reads the task distribution from the celery in-queue 
 - Stores metrics in the `rewardDB`
   
-
 ## Unit tests 
 
 - test execution logic of the economic handler
