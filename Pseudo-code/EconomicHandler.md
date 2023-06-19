@@ -2,15 +2,15 @@ This page contains pseudo-code that describes how the `EconomicHandler` works, a
 
 ## Functionality requirements 
  
-- reads metrics from the `metricDB` (metrics will be mocked until DB is ready)
-- wakes-up and runs only a specified number of times per day
-- reads parameters used for the economic model from a parameters file 
-- requests the network topology from the api endpoint
-- implements the economic model and outputs the probability for a node to receive ct.  
-- creates tasks for `Netwatchers` that are added to the celery out-queue using the probability distribution 
-- calculates the expected reward distribution for the given set of nodes and a given timeframe. Outputs this as an `[Current Timestamp]_expected_rewards.csv` each time the `economic_handler.py` script executes. 
-- reads the task distribution from the celery in-queue 
-- stores metrics in the `rewardDB`
+- Reads metrics from the `metricDB` (metrics will be mocked until DB is ready)
+- Wakes-up and runs only a specified number of times per day
+- Reads parameters used for the economic model from a parameters file 
+- Requests the network topology from the api endpoint
+- Implements the economic model and outputs the probability for a node to receive ct.  
+- Creates tasks for `Netwatchers` that are added to the celery out-queue using the probability distribution 
+- Outputs the expected reward distribution as an .csv file 
+- Reads the task distribution from the celery in-queue 
+- Stores metrics in the `rewardDB`
   
 
 ## Unit tests 
@@ -174,4 +174,7 @@ def determine_netwatcher_task(probability_distribution):
     app.send_task('netwatcher_queue', args=[peer_id])
     return peer_id
 ```
+
+### 7. Outputs the expected reward distribution as a .csv file
  
+We calculate the expected reward distribution for the given set of nodes and a given timeframe and outputs this as an `[Current Timestamp]_expected_rewards.csv`file each time the `economic_handler.py` script executes.
