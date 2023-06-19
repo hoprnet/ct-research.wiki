@@ -94,3 +94,17 @@ num_executions_per_day = 5
 # Execute the script
 execute_script(num_executions_per_day)
 ```
+
+### 3. Reads parameters and equationsused in the economic model from a parameters.txt file. 
+
+```python
+We store parameters and equations in a separate file as it allows us to configure and modify them without modifying the code itself.
+
+def read_parameters(file_path):
+    config = configparser.ConfigParser()
+    config.read(file_path)
+    parameters = dict(config['DEFAULT'])  # Assumes the parameters are stored under the 'DEFAULT' section
+    return parameters
+
+parameters = read_parameters('parameters.ini')
+```
