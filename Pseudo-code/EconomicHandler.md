@@ -44,5 +44,29 @@ conn.close()
 ```
 
 ### 2. Mock metrics until DB is ready
-
-
+```python
+metrics_dict = {
+    "nw_id1": {
+        "peer_id1": {
+            "metric1": ["value1", "value2", "value3"],
+            "metric2": ["value4", "value5"],
+            "metric3": ["value6"]
+        },
+        "peer_id2": {
+            "metric4": ["value7", "value8"],
+            "metric5": ["value9", "value10", "value11"]
+        }
+    },
+    "nw_id2": {
+        "peer_id3": {
+            "metric6": ["value12", "value13"],
+            "metric7": ["value14"],
+            "metric8": ["value15", "value16", "value17"]
+        },
+        "peer_id4": {
+            "metric9": ["value18", "value19"],
+            "metric10": ["value20", "value21", "value22"]
+        }
+    }
+}
+```
