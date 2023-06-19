@@ -17,3 +17,30 @@ This page contains pseudo-code that describes how the `EconomicHandler` works, a
 
 - test execution logic of the economic handler
 - test the topology api endpoint 
+
+## Implementation Logic 
+
+### 1. Reads metrics from the `metricDB`
+import psycopg2
+
+conn = psycopg2.connect(
+    host="your_host",
+    database="your_database",
+    user="your_username",
+    password="your_password"
+)
+
+cursor = conn.cursor()
+
+query = "SELECT COUNT(*) FROM my_table;"
+cursor.execute(query)
+
+count = cursor.fetchone()[0]
+print("Number of rows:", count)
+
+cursor.close()
+conn.close()
+
+### 2. Mock metrics until DB is ready
+
+
