@@ -22,7 +22,7 @@ This page contains pseudo-code that describes how the `EconomicHandler` works, a
 
 ### 1. Read metrics from the metricDB (metrics will be mocked until DB is ready)
 
-#### a) Reads metrics from the metricDB
+#### a. Reads metrics from the metricDB
 ```python
 import psycopg2
 
@@ -45,7 +45,7 @@ cursor.close()
 conn.close()
 ```
 
-#### b) Mock metrics until DB is ready
+#### b. Mock metrics until DB is ready
 ```python
 metrics_dict = {
     "nw_id1": {
