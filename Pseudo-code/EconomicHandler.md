@@ -72,6 +72,8 @@ metrics_dict = {
 ```
 ### 2. EconomicHandler wakes-up and runs only a specified number of times per day
 
+The `EconomicHandler` runs a fixed number of times per day as it needs to wait for the execution of jobs by the `netwatchers` before it wakes-up and starts an iteration.  
+
 ```python 
 import time
 
