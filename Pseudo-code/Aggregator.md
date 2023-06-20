@@ -24,7 +24,7 @@ The Aggregator instance will not know how many NetWatcher's instances are deploy
 - create list of unique peers (`[0x12, 0xFA, 0x55, ...]`) from gathered lists
 - for each peer in unique list
     - extract all occurrences of this peer from the gathered lists with associated metrics
-    - only keep the occurrence that fulfills a specified metric condition (f.e. min(latency))
+    - sort the occurrence based on metric (f.e. latency)
 
 ```python
 def list_unique_peers(all_peers: list of (nw_id, peer_id, metric)):
