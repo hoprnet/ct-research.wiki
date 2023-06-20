@@ -11,7 +11,7 @@ Multiple identical instances needs to run simultaneously. Each of them have no i
 - opens channels to its connected peer
 - every `param_delay` minutes, its peer list is sent to the Aggregator via HTTP POST request, and the list is wiped out.
 - implements a channel management strategy for opening and closing channels 
-- implements a funding strategy
+- implements a funding strategy to fund open channels
 - execute tasks stored in a Celery Queue (send messages to peers)
 - generate tasks in a Celery Queue (store successful/unsuccessful tasks)
 
