@@ -3,13 +3,13 @@ This page contains pseudo-code that describes how an `Aggregator` works, and it'
 ## Global purpose
 The `Aggregator` is a python single python instance that will gathers all the peers seen by the NetWatchers and save this list in a postgreSQL db. It act as a Master in a K8s architecture.
 
-The purpose of this instance is to create a set of unique peers that are currently visible by all the peers. By design, the NetWatchers are going to see some common peers. The aggregator instance needs to break the common peers conflicts so that each peer is answering to only one Netwatcher.
+By design, the NetWatchers are going to see some common peers. The purpose of this instance is to create a list of all nw that sees the same peer, and this for all peers. The aggregator instance needs to keep a list of all nw instance connected so than if, when sending rewards, a nw instance dies, an other can handle de message distribution
 
 ## Functionality requirements 
 - runs continuously with as little interruptions as possible
 - provide HTTP POST route for receiving data (Authentication not necessary, as firewall can block traffic from outside)
 - waits for NetWatcher to send their updated list
-- breaks connection conflicts (may be based on smallest latency)
+- sorts nw instance connected to each peer(may be based on smallest latency)
 - writes in `metricDB` the list of peers, their NetWatcher IPs, and various metrics (values will be mocked until DB is ready)
   
 The Aggregator instance will not know how many NetWatcher's instances are deployed. This means that its lifecycle needs to be at least 2 times slower than NetWatcher's lifecycle.
@@ -32,14 +32,14 @@ def list_unique_peers(all_peers: list of (nw_id, peer_id, metric)):
     return set(unique_peers)
 
 def break_conflicts(unique_peer_list: list of peer_id, all_peers: list of (nw_id, peer_id, metric)):
-    conflicts_free = []
+    list_for_db = []
 
     for unique_peer in unique_peer_list:
         occurrences = {nw: metric for nw, peer, metric in all_peers if unique_peer == peer}
-        selected = keep_best_from(occurrences) # logic to define. Latency ?
-        conflicts_free.append([selected.nw, unique_peer, selected.metric]
+        ordered_occ = order_occurences(occurrences) # logic to define. Latency ?
+        list_for_db.append([unique_peer, ordered_occ, ordered_occ.metric]
 
-    return conflicts_free
+    return list_for_db
 ```
 
 ### HTTP implementation
