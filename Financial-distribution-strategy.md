@@ -65,7 +65,7 @@ Note that the transformation of stake is based on the assumption that there is 1
 The output of a single instance of the CT-dApp $CtOutput_t$ can be denoted as follows, given the assumption that the CT-dApp uses 1 HOP messages to distribute funds:
 
 $$
-\text{CtOutput}_t = \frac{\text{Budget}_t}{\text{TicketPrice} \cdot y}
+\text{CtOutput}_t = \frac{\text{Budget}_t}{\text{TicketPrice} \cdot \text{TicketWinningProb} \cdot y}
 $$
 
 Note that $t$ denotes the budget timeframe in **month**. For example, a two weeks budget implies that $t=0.5$. The following equation calculate the number of messages per second that a single ct-dApp instance must output:
