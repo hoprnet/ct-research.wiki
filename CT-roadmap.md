@@ -15,3 +15,6 @@ Here the compelte roadmap for Monte Rosa 2.0: https://www.notion.so/hoprnet/Road
 
 ### 28.08.2023: [CTdapp] Start of CT
 - We will already start with the distribution of rewards even though staking season 8 ends on 9th september
+
+### 09.09.2023: [CTdapp] Full replacement of staking rewards by CT 
+- users will earn rewards based on their nodes performance and stake 
