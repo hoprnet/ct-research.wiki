@@ -2,7 +2,7 @@
 * [CT roadmap](CT-roadmap)
 * Conception
   * [dApp structure](dApp-structure)
-  * [Financial distribution strategy](Financial-distribution-strategy)
+  * [Economic model](Economic-model)
   * [Functionality requirements](Functionality-requirements)
   * [Pseudo-code](Pseudo-code)
     * [NetWatcher](NetWatcher)
