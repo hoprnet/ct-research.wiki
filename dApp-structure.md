@@ -36,6 +36,6 @@ def worker():
 <img src="https://github.com/hoprnet/ct-research/assets/61140535/4403bc03-6d25-4862-a590-5dfad97ddaf6"  width="75%" height="75%">
 
 ### v4
-* Comment: Added subgraph that allows us to establish the link between the safe address and the safe staking amount 
+*Comment: Added subgraph that allows us to establish the link between the safe address and the safe staking amount* 
 <img src="https://github.com/hoprnet/ct-research/assets/43137759/713f1e0c-0c37-4eef-9e0d-397c31962c5a"  width="75%" height="75%">
 
