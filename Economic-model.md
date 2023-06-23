@@ -1,5 +1,3 @@
-# Financial Distribution Model
-
 The financial distribution model calculates the reward that a node runner can expect given a budget that last for a given period of time. The distribution model defines relationships between the following parameters: 
 
 - total budget (in HOPR) for a given time period
