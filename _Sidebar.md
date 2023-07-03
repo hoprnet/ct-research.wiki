@@ -4,7 +4,6 @@
   * [App structure](App-structure)
   * [Functionality requirements](Functionality-requirements)
   * [Economic model](Economic-model)
-  * [Functionality requirements](Functionality-requirements)
   * [Pseudo-code](Pseudo-code)
     * [NetWatcher](NetWatcher)
     * [Aggregator](Aggregator)
