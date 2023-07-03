@@ -2,7 +2,7 @@
 
 - The first version of the incentive-app is only concerned with a stable (i.e. the incentive-app is running 24/7) distribution of wxHOPR tokens among **node runners** according to the budget that will be provided by the HOPR Association. In essence, the first version of the incentive-app has the sole purpose to replace the rewards node runners earn through the current staking season (staking season 7/8).
 - The incentive-app will exclusively use 1 HOP messages (send back to the host) to distribute messages.
-- The incentive-app sends messages according to a probability distribution function determined by the [financial distribution strategy](wiki/Financial-distribution-strategy)
+- The incentive-app sends messages according to the [Economic Model](wiki/Financial-distribution-strategy)
 
 ## What the incentive-app will not do
 
