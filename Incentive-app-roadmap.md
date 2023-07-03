@@ -8,7 +8,7 @@ Here the compelte roadmap for Monte Rosa 2.0: https://www.notion.so/hoprnet/Road
 - This means we have the infrastructure available that we need to run the incentive-app.
 
 ### 28.07.2023: [CORE] Rotsee ready
-- First time we can interface with Monte Rosa 2.0 and run the ct-dapp 24/7 on Monte Rosa 2.0
+- First time we can interface with Monte Rosa 2.0 and run the incentive-app 24/7 on Monte Rosa 2.0
 
 ### 18.08.2023: [CT-team] Code freeze
 - From this point onwards we should not develop new features anymore and focus on testing and bugfixes. The code of core freezes as well.
