@@ -1,10 +1,10 @@
-The financial distribution model calculates the reward that a node runner can expect given a budget that last for a given period of time. The distribution model defines relationships between the following parameters: 
+The economic model models the expected reward of a node runner can expect given the underlying parameters. The following parameters are included in the model: 
 
 - total budget (in HOPR) for a given time period
 - RPCh ticket price
-- Number of packets the CT-dApp needs to output per second
-- APY for node operators (for various sizes of nodes)
-- Number of deployed CT-dApp instances
+- Number of packets the incentive-app must output per second
+- APY for node runners
+- Number of deployed incenitve-app instances
 - Number of node runners  
 
 Furthermore, the model allows to: 
