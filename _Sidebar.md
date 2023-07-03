@@ -1,5 +1,5 @@
 * [Home](Home)
-* [CT roadmap](CT-roadmap)
+* [Incentive app roadmap](Incentive-app-roadmap)
 * Conception
   * [dApp structure](dApp-structure)
   * [Functionality requirements](Functionality-requirements)
