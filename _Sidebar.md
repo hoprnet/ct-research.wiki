@@ -2,6 +2,7 @@
 * [CT roadmap](CT-roadmap)
 * Conception
   * [dApp structure](dApp-structure)
+  * [Functionality requirements of the first incentive-app release](Functionality-requirements)
   * [Economic model](Economic-model)
   * [Functionality requirements](Functionality-requirements)
   * [Pseudo-code](Pseudo-code)
