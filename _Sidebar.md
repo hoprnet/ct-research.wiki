@@ -1,7 +1,7 @@
 * [Home](Home)
 * [Incentive app roadmap](Incentive-app-roadmap)
 * Conception
-  * [dApp structure](dApp-structure)
+  * [App structure](App-structure)
   * [Functionality requirements](Functionality-requirements)
   * [Economic model](Economic-model)
   * [Functionality requirements](Functionality-requirements)
