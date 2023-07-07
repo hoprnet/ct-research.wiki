@@ -1,1 +1,25 @@
 <img src="https://github.com/hoprnet/ct-research/assets/61140535/c2bfacd3-1030-42cf-bac9-8cdf40791121"  width="75%" height="75%">
+
+
+Instructions to send messages to a node comes from the `EconomicHandler` which creates tasks in a queue. Here's an implementation sample for such a task:
+- On the `EconomicHandler` side
+```python
+from celery import Celery
+
+app = Celery('tasks', broker='amqp://guest@localhost//')
+
+@app.task
+def send_1hop_messages(peer_id: str, count: float):
+    return await send_messages(peer_id, count)
+```
+- On the ct-dApp side:
+```python
+app = Celery('tasks', broker='amqp://guest@localhost//')
+
+def client():
+    res = send_1_hopr_message.delay("0xF7", 12)
+    return res
+
+def worker():
+    app.worker_main()
+```
