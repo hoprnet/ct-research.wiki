@@ -20,9 +20,9 @@ It will generate tasks for NWs to send messages, and handle incoming tasks from 
 Only one instance at a time is running, but a backup instance will take-over if necessary.
 
 ### Queues
-The EconomicHandler -> NetWatcher queue is used to dispatch the tasks for sending messages to peers.
+The EconomicHandler &rarr; NetWatcher queue is used to dispatch the tasks for sending messages to peers.
 
-The NetWatcher -> EconomicHandler queue is used to dispatch the status of tasks after (in)completion for further table storing.
+The NetWatcher &rarr; EconomicHandler queue is used to dispatch the status of tasks after (in)completion for further table storing.
 
 ### Netwatchers
 Those instances are identical and running simultaneously. Each of them is attached to a HOPR Node and gathers informations about peers in the network. They transmit detected peers to the Aggregator frequently (pace depends on node capacity) through HTTP POST requests. 
