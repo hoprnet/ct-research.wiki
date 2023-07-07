@@ -1,1 +1,1 @@
-foo
+<img src="https://github.com/hoprnet/ct-research/assets/43137759/713f1e0c-0c37-4eef-9e0d-397c31962c5a"  width="75%" height="75%">
