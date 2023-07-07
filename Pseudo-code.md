@@ -1,6 +1,6 @@
-All the pseudo codes in the following sections are defined in line with the version **v3** of the dApp structure.
+All the pseudo codes in the following sections are defined in line with the version **v5.0** of the dApp structure.
 
-<img src="https://github.com/hoprnet/ct-research/assets/61140535/4403bc03-6d25-4862-a590-5dfad97ddaf6"  width="75%" height="75%">
+![ct-app-storage-location_simple](https://github.com/hoprnet/ct-research/assets/61140535/6865a8e7-775b-4417-8f32-2080976bd772)
 
 ## Content
 - [NetWatcher](NetWatcher)
