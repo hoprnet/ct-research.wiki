@@ -1,6 +1,6 @@
 ### Current state
-*Comment: Added the AggTrigger that triggers every Xhours the Aggregator to store its data in the metricTable*
-<img src="https://github.com/hoprnet/ct-research/assets/61140535/18d23c8d-9591-447d-842b-04095d06955e"  width="75%" height="75%">
+![ct-app-storage-location_simple](https://github.com/hoprnet/ct-research/assets/61140535/6865a8e7-775b-4417-8f32-2080976bd772)
+
 
 
 ### History
