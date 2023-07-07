@@ -4,7 +4,7 @@
 
 
 ### History
-- [v1](App-Structure-V1)
-- [v2](App-Structure-V2): *First inputs and propositions from Tino*
-- [v3](App-Structure-V3): *Added a queue from ct instances and `EconomicHandler` to deals with undelivered messages*
-- [v4](App-Structure-V4): *Added subgraph that allows us to establish the link between the safe address and the safe staking amount* 
+- [v1.0](App-Structure-V1)
+- [v2.0](App-Structure-V2): *First inputs and propositions from Tino*
+- [v3.0](App-Structure-V3): *Added a queue from ct instances and `EconomicHandler` to deals with undelivered messages*
+- [v4.0](App-Structure-V4): *Added subgraph that allows us to establish the link between the safe address and the safe staking amount* 
