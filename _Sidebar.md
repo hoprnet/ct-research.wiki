@@ -8,7 +8,6 @@
     * [Tasks](Tasks)
   * [Functionality requirements](Functionality-requirements)
   * [Economic model](Economic-model)
-  * [Architecture parts](Architecture-subparts)
 * [Minute notes](Minute-notes)
   * [2023.06.12 CTA Kickoff](2023-06-12-CTA-Kickoff)
   * [2023.06.15 CTA Structure presentation](2023-06-15-Structure-presentation)
