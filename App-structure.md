@@ -3,7 +3,7 @@
 
 ## Details
 
-### [Aggregator](Aggregator) and AggTriger
+### [Aggregator](Aggregator) and [AggTrigger](AggTrigger)
 
 The Aggregator acts as a REST server which creates routes to receive NetWatchers available-peer-lists and expose metrics for monitoring. It solves NW-Peer conflicts based on a custom algorithm. It is connected to a DB on GCP to store metrics received from the NWs.
 
@@ -33,7 +33,7 @@ They send 1HOP messages to peers based on the estimated reward for each peer.
 
 The number of instances depends on how many messages are to be sent and the throughput of each node. By default number of instances is set to 4.
 
-### Subgraph
+### [Subgraph](Subgraph)
 Used to link safe ids and total stake
 
 ### Parameter file
