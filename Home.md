@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://hoprnet.org" target="_blank" rel="noopener noreferrer">
-    <img width="100" src="https://github.com/hoprnet/hopr-assets/blob/master/v1/logo/hopr_logo_padded.png?raw=true" alt="HOPR Logo">
+    <img width="150" src="https://github.com/hoprnet/hopr-assets/blob/master/v1/logo/hopr_logo_padded.png?raw=true" alt="HOPR Logo">
   </a>
 
   <h3 align="center">HOPR - CT Research</h3>
