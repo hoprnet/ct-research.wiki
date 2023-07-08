@@ -19,7 +19,7 @@ It will generate tasks for NWs to send messages, and handle incoming tasks from 
 
 Only one instance at a time is running, but a backup instance will take-over if necessary.
 
-### [Queues](Tasks)
+### [Queues](Queues)
 The EconomicHandler &rarr; NetWatcher queue is used to dispatch the tasks for sending messages to peers.
 
 The NetWatcher &rarr; EconomicHandler queue is used to dispatch the status of tasks after (in)completion for further table storing.
