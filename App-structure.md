@@ -36,7 +36,7 @@ The number of instances depends on how many messages are to be sent and the thro
 ### [Subgraph](Subgraph)
 Used to link safe ids and total stake
 
-### [Database and tables](Database and tables)
+### [Database and tables](Database-and-tables)
 
 ### Parameter file
 Contains the economic model: equations and parameters (e.g. budget)
