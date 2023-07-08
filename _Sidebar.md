@@ -8,6 +8,7 @@
     * [EconomicHandler](EconomicHandler)
     * [Queues](Queues)
     * [Database and tables](Database-and-tables)
+    * [Subgraph](Subgraph)
   * [Functionality requirements](Functionality-requirements)
   * [Economic model](Economic-model)
 * [Minute notes](Minute-notes)
