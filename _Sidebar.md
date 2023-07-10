@@ -14,5 +14,6 @@
 * [Minute notes](Minute-notes)
   * [2023.06.12 CTA Kickoff](2023-06-12-CTA-Kickoff)
   * [2023.06.15 CTA Structure presentation](2023-06-15-Structure-presentation)
+  * [2023.07.10 Incentive App 1 month discussion](2023.07.10-Incentive-App-1-month-discussion)
 * [Possible problems](Possible-problems)
 * [Ressources](Ressources)
