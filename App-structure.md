@@ -1,5 +1,5 @@
 ## Current state (v5.0)
-![ct-app-storage-location_simple](https://github.com/hoprnet/ct-research/assets/61140535/6865a8e7-775b-4417-8f32-2080976bd772)
+![ct-app-storage-location_simple](https://github.com/hoprnet/ct-research/assets/61140535/f6e96479-b569-45db-96eb-e23ba32d759a)
 
 ## Details
 
