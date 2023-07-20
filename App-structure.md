@@ -50,3 +50,4 @@ Contains a list of safe-id and expected rewards. Used for airdroping tokens inst
 - [v3.0](App-Structure-v3.0): *Added a queue from ct instances and `EconomicHandler` to deals with undelivered messages*
 - [v4.0](App-Structure-v4.0): *Added subgraph that allows us to establish the link between the safe address and the safe staking amount*
 - [v5.0](App-Structure-v5.0): *Added the AggTrigger that triggers every Xhours the Aggregator to store its data in the metricTable* 
+- [v6.0](App-Structure-v6.0)
