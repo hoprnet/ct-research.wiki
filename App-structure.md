@@ -1,4 +1,4 @@
-## Current state (v5.0)
+## Current state (v6.0)
 ![ct-app-storage-location_simple](https://github.com/hoprnet/ct-research/assets/61140535/6136fb41-1808-4dc7-aa92-1851f0789700)
 
 
