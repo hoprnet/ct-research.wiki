@@ -1,4 +1,4 @@
-This page contains pseudo-code that describes how a queues are defined, and their relations with the other elements of the app.
+![simple_queue_alpha](https://github.com/hoprnet/ct-research/assets/61140535/5faee2d0-6497-4333-8d98-e97b3761c907)
 
 ### TL;DR
 The EconomicHandler &rarr; Netwatcher queue is used to dispatch the tasks for sending messages to peers.
