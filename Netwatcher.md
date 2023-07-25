@@ -12,7 +12,7 @@ They send 1HOP messages to peers based on the estimated reward for each peer.
 The number of instances depends on how many messages are to be sent and the throughput of each node. By default number of instances is set to 4.
 
 
-### Functionality requirements 
+### Functionalities 
 Multiple identical instances needs to run simultaneously. Each of them have no idea of the others existing. They all perform the same tasks:
 - gathers peers and retrieves (at least) the connection latency
 - opens channels to its connected peer
