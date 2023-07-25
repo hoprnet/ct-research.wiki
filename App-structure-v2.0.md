@@ -25,3 +25,5 @@ def client():
 def worker():
     app.worker_main()
 ```
+
+[&larr; Previous version](App-structure-v1.0)
