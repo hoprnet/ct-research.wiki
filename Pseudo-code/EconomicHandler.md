@@ -8,9 +8,7 @@ The `EconomicHandler` applies the [Financial Distribution Strategy](https://gith
 
 Only one instance at a time is running, but a backup instance will take-over if necessary.
 
-## Functionality requirements 
-
-### Requirements for the semi-automated mode  
+## Functionalities 
 - Read metrics from the `metricDB` (metrics will be mocked until DB is ready)
 - The `EconomicHandler` runs only a specified number of times per day
 - Read parameters and equations used for the economic model from a parameters file 
@@ -18,17 +16,9 @@ Only one instance at a time is running, but a backup instance will take-over if 
 - Blacklist node addresses that are available but not elidgible for rewards
 - Calculate the probability distribution for a node to receive ct
 - Output the expected reward distribution as a .csv file  
- 
-### Additional requirements for the fully-automated mode  
-- Create tasks for `Netwatchers` that are added to the celery out-queue using the probability distribution
+ - Create tasks for `Netwatchers` that are added to the celery out-queue using the probability distribution
 - Read the task distribution of failed executions from the celery in-queue 
 - Store metrics in the `rewardDB`
-  
-## Unit tests 
-
-- test execution logic of the economic handler
-- test the topology api endpoint 
-
 
 #### Parameter file
 Contains the economic model: equations and parameters (e.g. budget)

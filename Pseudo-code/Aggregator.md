@@ -7,7 +7,7 @@ The `Aggregator` acts as a REST server which creates routes to receive `Netwatch
 
 Only one instance is running at the same time. A backup instance will take-over if necessary.
 
-### Functionality requirements 
+### Functionalities 
 - runs continuously with as little interruptions as possible
 - provide HTTP POST route for receiving data (Authentication not necessary, as firewall can block traffic from outside)
 - waits for `Netwatcher`s to send their updated list

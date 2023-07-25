@@ -9,7 +9,7 @@
     * [Queues](Queues)
     * [Database and tables](Database-and-tables)
     * [Subgraph](Subgraph)
-  * [Functionality requirements](Functionality-requirements)
+  * [Functionalities](Functionalities)
   * [Economic model](Economic-model)
 * [Minute notes](Minute-notes)
   * [2023.06.12 CTA Kickoff](2023-06-12-CTA-Kickoff)
