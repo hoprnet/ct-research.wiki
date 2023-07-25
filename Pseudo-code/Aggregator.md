@@ -16,46 +16,21 @@ Only one instance is running at the same time. A backup instance will take-over 
   
 The `Aggregator` instance will not know how many `Netwatcher`s' instances are deployed.
 
-### Implementation snippets
- 
-#### Logic for breaking connection conflicts
-- create list of unique peers (`[0x12, 0xFA, 0x55, ...]`) from gathered lists
-- for each peer in unique list
-    - extract all occurrences of this peer from the gathered lists with associated metrics
-    - sort the occurrence based on metric (f.e. latency)
-
-```python
-def list_unique_peers(all_peers: list of (nw_id, peer_id, metric)):
-    unique_peers = [peer for nw, peer, metric in all_peers]
-    return set(unique_peers)
-
-def break_conflicts(unique_peer_list: list of peer_id, all_peers: list of (nw_id, peer_id, metric)):
-    list_for_db = []
-
-    for unique_peer in unique_peer_list:
-        occurrences = {nw: metric for nw, peer, metric in all_peers if unique_peer == peer}
-        ordered_occ = order_occurences(occurrences) # logic to define. Latency ?
-        list_for_db.append([unique_peer, ordered_occ, ordered_occ.metric]
-
-    return list_for_db
-```
-
-#### HTTP implementation
-Usage of [Sanic](https://sanic.dev/en/) library for its scalability and asynchronous non-blocking i/o.
-
-#### Load balancing logic
+### Load balancing logic
 Here is the first version of the algorithm responsible of load balancing (executed by Aggregator).
 
-1. Create `peer_list` for netwatchers
-1. Compute number of NW for each peer
-1. Sort peers by inverse NW count
+1. Create a dictionary to link peer and connected `Netwatcher`s (starts empty)
+1. Create a dictionary to link `Netwatcher`s and the number of peer associated (starts empty)
+1. Compute number of `Netwatcher` for each peer
+1. Sort peers by inverse connected `Netwatcher`s count
 1. for each peer:
-    1. choose the NWs with shortest list 
-    1. if only one selected NW -> select this NW
-    1. else -> select the NW with the lowest latency 
-    1. add peer to corresponding `peer_list[NW]`
+    1. pick all the `Netwatcher`s for which the number of associated peer is the smallest
+    1. if only one `Netwatcher` is selected &rarr; select this `Netwatcher`
+    1. else &rarr; select the `Netwatcher` with the lowest latency 
+    1. add `Netwatcher` to the corresponding key (peer) in the first dictionary
+    1. increase by 1 the number of peer associated with the selected `Netwatcher`
 
-##### Example
+#### Example
 Let say after gathering informations on the network by some NW instances, latency measures result in this table:
 | | p0 | p1 |  p2 |  p3 |  p4 |  p5 |  p6 |  p7 |  p8 |
 |-|-|-|-|-|-|-|-|-|-|
