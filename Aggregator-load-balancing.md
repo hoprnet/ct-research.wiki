@@ -4,11 +4,13 @@ Here is the first version of the algorithm responsible of load balancing (execut
 1. Create a dictionary to link peer and connected `Netwatcher`s (starts empty)
 1. Compute number of `Netwatcher` for each peer
 1. Sort peers by inverse connected `Netwatcher`s count
-1. for each peer:
+1. For each peer:
     1. pick all the `Netwatcher`s for which the number of associated peer is the smallest
     1. if only one `Netwatcher` is selected &rarr; select this `Netwatcher`
     1. else, select the `Netwatcher` with the lowest latency 
     1. add `Netwatcher` to the corresponding key (peer) in the dictionary
+
+We can then do the exact same job again, except we exclude the matching pairs from the input data. This will result in a second list of match that can be used as `Netwatcher` backups in case of the first one failing.
 
 ### Example
 Let say after gathering informations on the network by some NW instances, latency measures result in this table:
@@ -49,27 +51,17 @@ nw_peer_dict = {
      - p3: is connected to nw0 and nw3. 
          - number of peers associated with nw3 is smallest than with nw0
          - nw3 is selected &rarr; `nw_peer_dict[nw3].append(p3)`
-     - p4: nw1, nw2 or nw3.
-         - `len(nw_peer_dict[nw1]) == len(nw_peer_dict[nw2]) < len(nw_peer_dict[nw3])`
-         - latency with nw2 < latency with nw3
-         - `peer_list[nw2].append(p4)`
+     - p4: is connected to nw1, nw2 and nw3.
+         - number of peers associated with nw1 and nw2 are smaller than with nw3
+         - latency with nw2 is lower than with nw3
+         - nw2 is selected &rarr; `nw_peer_dict[nw2].append(p4)`
      - and so on...
 
-This steps will generate this 1-to-1 match between NW and peers:
-```
-- p0 : nw0
-- p1 : nw4
-- p2 : nw0
-- p3 : nw3
-- p4 : nw2
-- p5 : nw1
-- p6 : nw2
-- p7 : nw3
-- p8 : nw1
-```
+This will fill the `nw_peer_dict` dictionary. By reversing the dictionary, it will generate this 1-to-1 match between peer and a `Netwatcher`: 
 
-We can then do the exact same job, except we exclude the above matching pairs from the table up-above. This will result in a second list of match that can be used as nw replacement in case of the first one failing.
-When running this algorithm 3x, we obtain the following list of netwatchers:
+*p0 &rarr; nw0, p1 &rarr; nw4, p2 &rarr; nw0, p3 &rarr; nw3, p4 &rarr; nw2, p5 &rarr; nw1, p6 &rarr; nw2, p7 &rarr; nw3, p8 &rarr; nw1*
+
+When running this algorithm 3x, we obtain the following peer-`Netwatcher`s pairs:
 ```
 - p0: [nw0, nw4, nw3]
 - p1: [nw4, nw1, nw0]
