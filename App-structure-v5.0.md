@@ -2,3 +2,4 @@
 ![ct-overview](https://github.com/hoprnet/ct-research/assets/61140535/18d23c8d-9591-447d-842b-04095d06955e)
 
 [&larr; Previous version](App-structure-v4.0)
+[&rarr; Next version](App-structure-v6.0)
