@@ -1,6 +1,6 @@
 ### Monte Rosa 2.0 
 
-Here's the complete [roadmap](https://www.notion.so/hoprnet/Roadmap-to-Monte-Rosa-2-0-832a0423cb8644cd80ad54066e0be5e4) for Monte Rosa 2.0: 
+Here's the complete [roadmap](https://www.notion.so/hoprnet/Roadmap-to-Monte-Rosa-2-0-832a0423cb8644cd80ad54066e0be5e4) for Monte Rosa 2.0. 
 
 ### Relevant dates for the ct-app 
 
