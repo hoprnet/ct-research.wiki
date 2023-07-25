@@ -1,4 +1,4 @@
-![simple_agg_alpha](https://github.com/hoprnet/ct-research/assets/61140535/23e6e6af-d1d0-4393-a5b7-5ed715461849)
+![simple_nw_alpha](https://github.com/hoprnet/ct-research/assets/61140535/876ac61e-3a8c-4d38-8035-65ee2d9a76a4)
 
 ### Global purpose
 `Netwatcher` is a Python module acting as a side-car to a `hoprd-node`.
