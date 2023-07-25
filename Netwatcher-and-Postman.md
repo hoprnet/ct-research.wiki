@@ -2,17 +2,15 @@
 
 ### Global purpose
 `Netwatcher` is a Python module acting as a side-car to a `hoprd-node`.
-
 The purpose of this instance is to ping all the available peers around it, gather some metrics that could help to analyse the network, and create channels between each visible peer and itself.
 
 Many instances are running simultaneously. Each of them is attached to a HOPR Node and gathers informations about peers in the network. They transmit detected peers to the Aggregator as fast as possible through HTTP POST requests. 
 
 They open payment channels to available nodes, and the funds for these channels are controlled by the safe that manages the NWs.
 
-They send 1HOP messages to peers based on the estimated reward for each peer.
+`Postman` are workers of a message queue. They are also sidecars of some `hoprd-node`s. Actually, for each `hoprd-node`, a `Netwatcher` and a `Postman` is attached. Their sole purpose is to send 1HOP messages using the Python API.
 
-The number of instances depends on how many messages are to be sent and the throughput of each node. By default number of instances is set to 4.
-
+The number of instances depends on how many messages are to be sent and the throughput of each node. By default number of instances is set to 4 for each module.
 
 ### Functionalities 
 Multiple identical instances needs to run simultaneously. Each of them have no idea of the others existing. They all perform the same tasks:
