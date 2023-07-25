@@ -13,7 +13,7 @@ Here is the first version of the algorithm responsible of load balancing (execut
 We can then do the exact same job again, except we exclude the matching pairs from the input data. This will result in a second list of match that can be used as `Netwatcher` backups in case of the first one failing.
 
 ### Example
-Let say after gathering informations on the network by some NW instances, latency measures result in this table:
+Let say after gathering informations on the network by some NW instances, latency measures result in the following table. An empty cell means no connection between the respective peer and `Netwatcher`.
 | | p0 | p1 |  p2 |  p3 |  p4 |  p5 |  p6 |  p7 |  p8 |
 |-|-|-|-|-|-|-|-|-|-|
 | nw0 | 91 | 101 | 22 | 108 | | 12 | 78 | 108 | |
