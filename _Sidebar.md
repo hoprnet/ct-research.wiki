@@ -1,5 +1,5 @@
 * [Home](Home)
-* [Incentive app roadmap](Incentive-app-roadmap)
+* [Roadmap](Roadmap)
 * Conception
   * [App structure](App-structure)
     * [NetWatcher](NetWatcher)
