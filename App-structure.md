@@ -1,6 +1,20 @@
 ### Current state (v6.0)
-![ct-app-storage-location_simple](https://github.com/hoprnet/ct-research/assets/61140535/6136fb41-1808-4dc7-aa92-1851f0789700)
 
+The current state of the app's structure is made of many different modules, all implemented in Python. Also, a bunch of services are used to store or convey information. 
+Here's a list of the active modules:
+- Netwatcher
+- Aggregator
+- AggregatorTrigger
+- EconomicHandler
+- The chosen communication standards differs from module to module.
+
+Here's a list of the services used by the app:
+- database storage
+- message queues
+- HTTP requests
+
+The interaction between those modules and services is provided here. Also, a more [detailed one](App-Structure-v6.0) is available.
+![ct-app-storage-location_simple](https://github.com/hoprnet/ct-research/assets/61140535/6136fb41-1808-4dc7-aa92-1851f0789700)
 
 
 ### Details
