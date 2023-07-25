@@ -1,26 +1,20 @@
-This page contains pseudo-code that describes how an `Aggregator` works, and it's relations to the other elements of the dApp.
+### Global purpose
+The `Aggregator` is a Python module that will gathers all the peers seen by the `Netwatcher`s and save the aggregated list in a postgreSQL table.
 
-## Global purpose
-The `Aggregator` is a python single python instance that will gathers all the peers seen by the NetWatchers and save this list in a postgreSQL db. It act as a Master in a K8s architecture.
+By design, the `Netwatcher`s are going to see some common peers. The purpose of this instance is to create a list of all NW that sees the same peer, and this for all peers. The `Aggregator` instance needs to keep a list of all NW instances connected so that if, when sending rewards, a NW instance dies, an other can handle the message distribution.
 
-By design, the NetWatchers are going to see some common peers. The purpose of this instance is to create a list of all nw that sees the same peer, and this for all peers. The aggregator instance needs to keep a list of all nw instance connected so than if, when sending rewards, a nw instance dies, an other can handle de message distribution
-
-The `Aggregator` acts as a REST server which creates routes to receive NetWatchers available-peer-lists and expose metrics for monitoring. It solves NW-Peer conflicts based on a custom algorithm. It is connected to a DB on GCP to store metrics received from the NWs.
+The `Aggregator` acts as a REST server which creates routes to receive `Netwatcher`s available-peer-lists and expose metrics for monitoring. It solves NW-Peer conflicts based on a custom algorithm. It is connected to a DB on GCP to store metrics received from the NWs.
 
 Only one instance is running at the same time. A backup instance will take-over if necessary.
 
-## Functionality requirements 
+### Functionality requirements 
 - runs continuously with as little interruptions as possible
 - provide HTTP POST route for receiving data (Authentication not necessary, as firewall can block traffic from outside)
-- waits for NetWatcher to send their updated list
-- sorts nw instance connected to each peer(may be based on smallest latency)
-- writes in `metricDB` the list of peers, their NetWatcher IPs, and various metrics (values will be mocked until DB is ready)
+- waits for `Netwatcher`s to send their updated list
+- sorts NW instance connected to each peer based on smallest latency
+- writes in `metricTable` the list of peers, their `Netwatcher` IPs, and some metrics
   
-The Aggregator instance will not know how many NetWatcher's instances are deployed. This means that its lifecycle needs to be at least 2 times slower than NetWatcher's lifecycle.
-
-## Unit tests 
-- test execution logic of the Aggregator while receiving data
-- test writing in the database
+The `Aggregator` instance will not know how many `Netwatcher`s' instances are deployed.
 
 ## Implementation snippets
  
