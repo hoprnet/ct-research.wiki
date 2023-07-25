@@ -2,15 +2,13 @@
 Here is the first version of the algorithm responsible of load balancing (executed by Aggregator).
 
 1. Create a dictionary to link peer and connected `Netwatcher`s (starts empty)
-1. Create a dictionary to link `Netwatcher`s and the number of peer associated (starts empty)
 1. Compute number of `Netwatcher` for each peer
 1. Sort peers by inverse connected `Netwatcher`s count
 1. for each peer:
     1. pick all the `Netwatcher`s for which the number of associated peer is the smallest
     1. if only one `Netwatcher` is selected &rarr; select this `Netwatcher`
-    1. else &rarr; select the `Netwatcher` with the lowest latency 
+    1. else, select the `Netwatcher` with the lowest latency 
     1. add `Netwatcher` to the corresponding key (peer) in the first dictionary
-    1. increase by 1 the number of peer associated with the selected `Netwatcher`
 
 ### Example
 Let say after gathering informations on the network by some NW instances, latency measures result in this table:
