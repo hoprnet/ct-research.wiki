@@ -1,5 +1,5 @@
 * [Home](Home)
-* [:page_facing_up: Roadmap](Roadmap)
+* [Roadmap](Roadmap)
 * Conception
   * [App structure](App-structure)
   * [Functionalities](Functionalities)
