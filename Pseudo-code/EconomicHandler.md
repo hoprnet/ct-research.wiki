@@ -1,6 +1,6 @@
 ![simple_economichandler_alpha](https://github.com/hoprnet/ct-research/assets/61140535/13dd62de-9b7a-417a-b7c9-c749575fa6d2)
 
-## Global purpose
+### Global purpose
 
 The `EconomicHandler` is a Python module  that runs as a side-car to a `hoprd_node`. The `EconomicHandler` reads the set of unique peers from the postgreSQL database and calls the network topology API endpoint to gather information about the staking amount of nodes. 
 
@@ -8,7 +8,7 @@ The `EconomicHandler` applies the [Financial Distribution Strategy](https://gith
 
 Only one instance at a time is running, but a backup instance will take-over if necessary.
 
-## Functionalities 
+### Functionalities 
 - Read metrics from the `metricDB` (metrics will be mocked until DB is ready)
 - The `EconomicHandler` runs only a specified number of times per day
 - Read parameters and equations used for the economic model from a parameters file 
@@ -26,11 +26,11 @@ Contains the economic model: equations and parameters (e.g. budget)
 #### CSV file
 Contains a list of safe-id and expected rewards. Used for airdroping tokens instead of distributing via the NWs
 
-## Implementation
+### Implementation
 
-### 1. Read metrics from the metricDB (metrics will be mocked until DB is ready)
+#### 1. Read metrics from the metricDB (metrics will be mocked until DB is ready)
 
-#### a. Read metrics from the metricDB
+##### a. Read metrics from the metricDB
 ```python
 import psycopg2
 
@@ -53,7 +53,7 @@ cursor.close()
 conn.close()
 ```
 
-#### b. Mock metrics until DB is ready
+##### b. Mock metrics until DB is ready
 ```python
 metrics_dict = {
     "nw_id1": {
@@ -78,7 +78,7 @@ metrics_dict = {
     }
 }
 ```
-### 2. EconomicHandler runs only a specified number of times per day
+#### 2. EconomicHandler runs only a specified number of times per day
 
 The `EconomicHandler` runs a fixed number of times per day as it needs to wait for the execution of jobs by the `netwatchers` before it wakes-up and starts an iteration. Furthermore, we might not need to update in continuous time in the short term as users do not have the tools to re-stake earned rewards continuously.  
 
@@ -103,7 +103,7 @@ num_executions_per_day = some_number
 execute_script(num_executions_per_day)
 ```
 
-### 3. Read parameters and equations used in the economic model from a parameters file. 
+#### 3. Read parameters and equations used in the economic model from a parameters file. 
 
 We store parameters and equations in a separate file as it allows us to configure and modify them without modifying the code itself.
 ```python
@@ -118,7 +118,7 @@ def read_parameters(file_path):
 parameters = read_parameters('parameters.ini')
 ```
 
-### 4. Requests the network topology from the api endpoint and generates the output dictionary 
+#### 4. Requests the network topology from the api endpoint and generates the output dictionary 
 
 Note that the output dictionary should establish the link between a node's `peer_id`, the `safe_address` and `safe_stake`
 
@@ -153,19 +153,19 @@ node_dict = {
 }
 ```
 
-### 5. Blacklist node addresses that are available but not elidgible for rewards
+#### 5. Blacklist node addresses that are available but not elidgible for rewards
 
 We want to have the ability to exclude addresses from the reward distribution. For example, we want to exclude RPCh nodes or other HOPR controlled nodes, for example the netwatchers or the EconomicHandler node itself, to reduce their workload. 
 
-### 6. Calculate the probability distribution for a node to receive ct 
+#### 6. Calculate the probability distribution for a node to receive ct 
 
 This step implements the [economic model](https://github.com/hoprnet/ct-research/wiki/Financial-distribution-strategy). To make the calculation the economic model uses the link between a node's `peer_id`, `safe_address` and `safe_stake`. The function takes the parameters from the parameters file and the probability distribution for nodes receiving ct. 
 
-### 7. Outputs the expected reward distribution as a .csv file
+#### 7. Outputs the expected reward distribution as a .csv file
  
 We calculate the expected reward distribution for the given set of nodes and a given timeframe and outputs this as an `[Current Timestamp]_expected_rewards.csv`file each time the `economic_handler.py` script executes.
 
-### 8. Creates tasks for Netwatchers that are added to the celery out-queue using the probability distribution 
+#### 8. Creates tasks for Netwatchers that are added to the celery out-queue using the probability distribution 
 
 ```python
 import random
@@ -192,7 +192,7 @@ def determine_netwatcher_task(probability_distribution):
     return peer_id
 ```
 
-### 9. Reads the task distribution from the celery in-queue
+#### 9. Reads the task distribution from the celery in-queue
 
 Here we read the celery in-queue to gather tasks that failed. 
 
@@ -217,7 +217,7 @@ task_id = "12345"
 # Read the task result
 read_task_result(task_id)
 ```
-### 10. Store metrics in the reward database 
+#### 10. Store metrics in the reward database 
 
 ```python 
 import psycopg2
