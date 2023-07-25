@@ -10,7 +10,7 @@ Here's a list of the active modules:
 Here's a list of the services used by the app:
 - [Database storage](Database-and-tables)
 - [Message queues](Message-queues)
-- [HTTP requests](HTTP-requests)
+- HTTP requests
 - [Subgraph](Subgraph)
 
 The interaction between those modules and services is provided down below. Also, a more [detailed one](App-structure-v6.0) is available.
