@@ -26,28 +26,17 @@ Contains the economic model: equations and parameters (e.g. budget)
 ### CSV file
 Contains a list of safe-id and expected rewards. Used for airdroping tokens instead of distributing via the NWs
 
-### Implementation
+### Methodology
 
-#### 1. Read metrics from the metricDB (metrics will be mocked until DB is ready)
-
-##### a. Read metrics from the metricDB
-
-##### b. Mock metrics until DB is ready
-
-#### 2. EconomicHandler runs only a specified number of times per day
-
-#### 3. Read parameters and equations used in the economic model from a parameters file. 
-
-#### 4. Requests the network topology from the api endpoint and generates the output dictionary 
-
-#### 5. Blacklist node addresses that are available but not elidgible for rewards
-
-#### 6. Calculate the probability distribution for a node to receive ct 
-
-#### 7. Outputs the expected reward distribution as a .csv file
- 
-#### 8. Creates tasks for Netwatchers that are added to the celery out-queue using the probability distribution 
-
-#### 9. Reads the task distribution from the celery in-queue
-
-#### 10. Store metrics in the reward database 
+1. Read metrics from the metricDB (metrics will be mocked until DB is ready)
+    1. Read metrics from the metricDB
+    1. Mock metrics until DB is ready
+1. EconomicHandler runs only a specified number of times per day
+1. Read parameters and equations used in the economic model from a parameters file. 
+1. Requests the network topology from the api endpoint and generates the output dictionary 
+1. Blacklist node addresses that are available but not elidgible for rewards
+1. Calculate the probability distribution for a node to receive ct 
+1. Outputs the expected reward distribution as a .csv file
+1. Creates tasks for Netwatchers that are added to the celery out-queue using the probability distribution 
+1. Reads the task distribution from the celery in-queue
+1. Store metrics in the reward database 
