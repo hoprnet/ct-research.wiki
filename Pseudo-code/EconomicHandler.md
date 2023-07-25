@@ -1,4 +1,4 @@
-This page contains pseudo-code that describes how the `EconomicHandler` works, and it's relations to the other elements of the CT-dApp.   
+![simple_economichandler_alpha](https://github.com/hoprnet/ct-research/assets/61140535/13dd62de-9b7a-417a-b7c9-c749575fa6d2)
 
 ## Global purpose
 
