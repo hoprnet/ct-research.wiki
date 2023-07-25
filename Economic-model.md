@@ -13,7 +13,7 @@ Furthermore, the model allows to:
 - incentivize node runners with a high stake to split their stake between multiple nodes 
 - define a threshold that defines whether the stake of a node runner should be considered as high or low 
 
-## Expected Rewards
+### Expected Rewards
 
 The following function $r(x_i)$ calculates the expected reward for a given stake $x_i \in \mathbb{R}^{+}$ of node runner $i$: 
 
@@ -27,7 +27,7 @@ $$
 - $TicketWinningProb \in (0,1]$ denotes the winning probability of a ticket. For now this is set to 100% at the hoprd level.
 - $p(x_i) \in [0,1]$ denotes the probability to receive cover traffic given stake $x_i$.
 
-## Cover Traffic Probability
+### Cover Traffic Probability
 
 The following function calculates the probability $p(x_i)$, which depends on stake $x_i$, that node runner $i$ gets selected for ct: 
  
@@ -58,7 +58,7 @@ $$
 
 Note that the transformation of stake is based on the assumption that there is 1 node per address. For addresses that manage multiple nodes (i.e. multiple peer id's are linked to the same address) my suggestion is to simply split stake uniformly between addresses to ensure model consistency.  
 
-## Relationship between Budget, CT-dApp output and the ticket price 
+### Relationship between Budget, CT-dApp output and the ticket price 
 
 The output of a single instance of the CT-dApp $CtOutput_t$ can be denoted as follows, given the assumption that the CT-dApp uses 1 HOP messages to distribute funds:
 
@@ -72,7 +72,7 @@ $$
 \text{MesPerSec} = \frac{\text{CtOutput}_t}{t\cdot30\cdot24\cdot60\cdot60}
 $$
 
-## Annual Percentage Yield (APY) Calculation 
+### Annual Percentage Yield (APY) Calculation 
 
 Note that the following APY calculation assumes a budget that is given in **month** as a time unit $t$. For example, a two weeks budget implies that $t=0.5$.  
 
@@ -80,7 +80,7 @@ $$
 APY\big(r(x_i), s(x_i)\big) = \frac{r(x_i) \cdot 12/t}{s(x_i)}       
 $$
 
-# Example 
+## Example 
 
 Assume that $c=0$, $a=1$, $b=1$ so that $s(x_i) = x_i$. Furthermore, assume $n=3$ node runners $i \in {1,2,3}$ with stake $x_1 = 10$, $x_2 = 20$, $x_3 = 70$ and one CT-dApp instance $y=1$.  
 
