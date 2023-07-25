@@ -2,7 +2,7 @@
 
 The current state of the app's structure is made of many different modules, all implemented in Python. Also, a bunch of services are used to store or convey information. 
 Here's a list of the active modules:
-- [Netwatcher](Netwatcher)
+- [Netwatcher and Postman](Netwatcher-and-Postman)
 - [Aggregator](Aggregator)
 - [AggregatorTrigger](AggTrigger)
 - [EconomicHandler](EconomicHandler)
