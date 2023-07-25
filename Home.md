@@ -8,6 +8,7 @@
     <code>A project by the HOPR Association</code>
   </p>
   <p align="center">
-    This Wiki is meant to store all reflections, thoughts, meeting notes, requirements for the app and so on.
+    This Wiki is meant to store informations relative to the ct-app.<br>
+It may also contain thoughts, meeting notes, requirements and more.
   </p>
 </p>
