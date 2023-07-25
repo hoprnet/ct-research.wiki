@@ -6,7 +6,6 @@ Here's a list of the active modules:
 - [Aggregator](Aggregator)
 - [AggregatorTrigger](AggTrigger)
 - [EconomicHandler](EconomicHandler)
-- The chosen communication standards differs from module to module.
 
 Here's a list of the services used by the app:
 - [Database storage](Database-and-tables)
