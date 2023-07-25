@@ -8,3 +8,6 @@ In our structure, queues have two specific use-cases:
  - The `Postman`s nodes are producers. This queue is used to store the result of each message sending in a database's table.
 
 ### `EconomicHandler` &rarr; `Postman`
+In this communication, the `Postman` defines the task that it is able to execute. As we have many identical `Postman` instances referencing the same task in the queue broker (RabbitMQ), having exactly the same task name each time would break the concurrency feature that queues enable. To avoid this, each task is dynamically given a unique name on execution, based on the node that it is connected to. Also, all `Postman` instances are listening to a different queue, so that no confusion can be made between instances.
+
+### `Postman`&rarr; `...`
