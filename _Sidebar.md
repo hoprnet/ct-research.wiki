@@ -2,13 +2,6 @@
 * [Roadmap](Roadmap)
 * Conception
   * [App structure](App-structure)
-    * [Netwatcher](Netwatcher)
-    * [Aggregator](Aggregator)
-    * [AggTrigger](AggTrigger)
-    * [EconomicHandler](EconomicHandler)
-    * [Queues](Queues)
-    * [Database and tables](Database-and-tables)
-    * [Subgraph](Subgraph)
   * [Functionalities](Functionalities)
   * [Economic model](Economic-model)
 * [Minute notes](Minute-notes)
