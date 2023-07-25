@@ -27,7 +27,6 @@ Contains the economic model: equations and parameters (e.g. budget)
 Contains a list of safe-id and expected rewards. Used for airdroping tokens instead of distributing via the NWs
 
 ### Methodology
-
 1. Read metrics from the metricDB (metrics will be mocked until DB is ready)
     1. Read metrics from the metricDB
     1. Mock metrics until DB is ready
