@@ -2,7 +2,7 @@
 * [Roadmap](Roadmap)
 * Conception
   * [App structure](App-structure)
-    * [NetWatcher](NetWatcher)
+    * [Netwatcher](Netwatcher)
     * [Aggregator](Aggregator)
     * [AggTrigger](AggTrigger)
     * [EconomicHandler](EconomicHandler)
