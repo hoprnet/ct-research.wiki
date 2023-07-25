@@ -9,8 +9,8 @@ Here's a list of the active modules:
 - The chosen communication standards differs from module to module.
 
 Here's a list of the services used by the app:
-- [database storage](Database-and-tables)
-- [message queues](Queues)
+- [Database storage](Database-and-tables)
+- [Message queues](Queues)
 - HTTP requests
 - [Subgraph](Subgraph)
 
