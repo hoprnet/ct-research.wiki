@@ -2,9 +2,11 @@ This page contains pseudo-code that describes how the `EconomicHandler` works, a
 
 ## Global purpose
 
-The `EconomicHandler` is a python script `economic_handler.py` that runs as a side-car to a `hoprd_node`. The `EconomicHandler` reads the set of unique peers from the postgreSQL db and calls the network topology api endpoint to gather information about the staking amount of nodes. 
+The `EconomicHandler` is a Python module  that runs as a side-car to a `hoprd_node`. The `EconomicHandler` reads the set of unique peers from the postgreSQL database and calls the network topology API endpoint to gather information about the staking amount of nodes. 
 
 The `EconomicHandler` applies the [Financial Distribution Strategy](https://github.com/hoprnet/ct-research/wiki/Financial-distribution-strategy) and computes the expected rewards for each node. It stores the expected reward distribution in a `.csv` file for manual distribution of rewards. It creates jobs for the `NetWatchers` to execute and stores this feedback in the `rewardDB`.
+
+Only one instance at a time is running, but a backup instance will take-over if necessary.
 
 ## Functionality requirements 
 
@@ -26,6 +28,13 @@ The `EconomicHandler` applies the [Financial Distribution Strategy](https://gith
 
 - test execution logic of the economic handler
 - test the topology api endpoint 
+
+
+#### Parameter file
+Contains the economic model: equations and parameters (e.g. budget)
+
+#### CSV file
+Contains a list of safe-id and expected rewards. Used for airdroping tokens instead of distributing via the NWs
 
 ## Implementation
 

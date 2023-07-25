@@ -5,6 +5,10 @@ The `Aggregator` is a python single python instance that will gathers all the pe
 
 By design, the NetWatchers are going to see some common peers. The purpose of this instance is to create a list of all nw that sees the same peer, and this for all peers. The aggregator instance needs to keep a list of all nw instance connected so than if, when sending rewards, a nw instance dies, an other can handle de message distribution
 
+The `Aggregator` acts as a REST server which creates routes to receive NetWatchers available-peer-lists and expose metrics for monitoring. It solves NW-Peer conflicts based on a custom algorithm. It is connected to a DB on GCP to store metrics received from the NWs.
+
+Only one instance is running at the same time. A backup instance will take-over if necessary.
+
 ## Functionality requirements 
 - runs continuously with as little interruptions as possible
 - provide HTTP POST route for receiving data (Authentication not necessary, as firewall can block traffic from outside)

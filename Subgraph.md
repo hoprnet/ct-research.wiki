@@ -1,1 +1,1 @@
-Foo
+Used to link safe ids and total stake
