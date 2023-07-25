@@ -8,7 +8,7 @@ Here is the first version of the algorithm responsible of load balancing (execut
     1. pick all the `Netwatcher`s for which the number of associated peer is the smallest
     1. if only one `Netwatcher` is selected &rarr; select this `Netwatcher`
     1. else, select the `Netwatcher` with the lowest latency 
-    1. add `Netwatcher` to the corresponding key (peer) in the first dictionary
+    1. add `Netwatcher` to the corresponding key (peer) in the dictionary
 
 ### Example
 Let say after gathering informations on the network by some NW instances, latency measures result in this table:
@@ -42,12 +42,13 @@ nw_peer_dict = {
 `p2 -> p3 -> p4 -> p5 -> p7 -> p8 -> p1 -> p6 -> p0`
 
 4. For each peer...
-     - p2: nw0 or nw2. 
-         - `len(nw_peer_dict[nw0]) == len(nw_peer_dict[nw2])` 
-         - lowest latency with nw0 
-         - `nw_peer_dict[nw0].append(p2)`
-     - p3: nw0 or nw3. 
-         - `len(peer_list[nw0]) > len(nw_peer_dict[nw3])` -> `nw_peer_dict[nw3].append(p3)`
+     - p2: is connected to nw0 and nw2. 
+         - number of peers associated with nw0 and nw2 is the same (0)
+         - latency with nw0 is lower than with nw2
+         - nw0 is selected &rarr; `nw_peer_dict[nw0].append(p2)`
+     - p3: is connected to nw0 and nw3. 
+         - number of peers associated with nw3 is smallest than with nw0
+         - nw3 is selected &rarr; `nw_peer_dict[nw3].append(p3)`
      - p4: nw1, nw2 or nw3.
          - `len(nw_peer_dict[nw1]) == len(nw_peer_dict[nw2]) < len(nw_peer_dict[nw3])`
          - latency with nw2 < latency with nw3
