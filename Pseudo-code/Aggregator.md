@@ -16,9 +16,9 @@ Only one instance is running at the same time. A backup instance will take-over 
   
 The `Aggregator` instance will not know how many `Netwatcher`s' instances are deployed.
 
-## Implementation snippets
+### Implementation snippets
  
-### Logic for breaking connection conflicts
+#### Logic for breaking connection conflicts
 - create list of unique peers (`[0x12, 0xFA, 0x55, ...]`) from gathered lists
 - for each peer in unique list
     - extract all occurrences of this peer from the gathered lists with associated metrics
@@ -40,10 +40,10 @@ def break_conflicts(unique_peer_list: list of peer_id, all_peers: list of (nw_id
     return list_for_db
 ```
 
-### HTTP implementation
+#### HTTP implementation
 Usage of [Sanic](https://sanic.dev/en/) library for its scalability and asynchronous non-blocking i/o.
 
-### Load balancing logic
+#### Load balancing logic
 Here is the first version of the algorithm responsible of load balancing (executed by Aggregator).
 
 1. Create `peer_list` for netwatchers
@@ -55,7 +55,7 @@ Here is the first version of the algorithm responsible of load balancing (execut
     1. else -> select the NW with the lowest latency 
     1. add peer to corresponding `peer_list[NW]`
 
-#### Example
+##### Example
 Let say after gathering informations on the network by some NW instances, latency measures result in this table:
 | | p0 | p1 |  p2 |  p3 |  p4 |  p5 |  p6 |  p7 |  p8 |
 |-|-|-|-|-|-|-|-|-|-|
