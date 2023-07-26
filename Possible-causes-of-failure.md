@@ -10,7 +10,7 @@ What if ...
 
 - ... the `EconomicHandler` goes down ?
 
-### App service
+### App services
 
 What if ...
 - ... the database goes down ?
