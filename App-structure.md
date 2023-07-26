@@ -23,3 +23,4 @@ The interaction between those modules and services is provided down below. Also,
 - [v4.0](App-structure-v4.0): *Added subgraph that allows us to establish the link between the safe address and the safe staking amount*
 - [v5.0](App-structure-v5.0): *Added the AggTrigger that triggers every Xhours the Aggregator to store its data in the metricTable* 
 - [v6.0](App-structure-v6.0): *Added the `Postman`s as sidecar to HOPRd nodes*
+- [v7.0](App-structure-v7.0): *Changed `nw_id` to `node_address`*
