@@ -17,6 +17,7 @@ Multiple identical instances needs to run simultaneously. Each of them have no i
 - gathers peers and retrieves (at least) the connection latency
 - opens channels to its connected peer
 - sends its peer list to the `Aggregator` via an HTTP POST request
+- send the node xDai balance to the `Aggregator` via an HTTP POST request
 - implements a channel management strategy for opening and closing channels 
 - execute tasks stored in a message queue (send messages to peers)
 - generate tasks in a message queue (store successful/unsuccessful tasks)
