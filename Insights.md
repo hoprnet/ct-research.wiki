@@ -1,0 +1,5 @@
+- open channels that are not used are not affecting CPU usage nor memory consumption. Neither the opening or closing of a payment channel affects the performance of a node. However, open payment channels can be used by other nodes in order to use our node as a relay node. This certainly affects CPU usage. Therefore, we should think of a reasonable strategy to close payment channels. 
+- core implemented a strategy to batch redeem tickets. This means multiple tickets can be redeemed at once at the price of one ticket (~51k in gas fees).
+- the winning probability will be a hard coded parameter at launch 
+- the ticket price will be flexible but controlled by the HOPR Association. So if it changes we will be aware of it. We can manually change the ticket price in the `parameters.json` file for example. Alternatively, we would need to program a seperate subgraph to get this information. 
+- Payment channels will be funded automatically and we can track the current status about this feature here:  https://github.com/hoprnet/hoprnet/issues/5180
