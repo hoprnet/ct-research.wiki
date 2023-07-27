@@ -5,7 +5,7 @@ Here's the complete [roadmap](https://www.notion.so/hoprnet/Roadmap-to-Monte-Ros
 #### 21.07.2023 [CT-team] Production infrastructure
 - This means we have the infrastructure available that we need to run the ct-app.
 
-#### 28.07.2023 [CORE] Rotsee ready &rarr; Date changed to 11.08.2023z
+#### 28.07.2023 [CORE] Rotsee ready &rarr; Date changed to 11.08.2023
 - First time we can interface with Monte Rosa 2.0 through the core Rotsee staging environment and run the ct-app 24/7 on Monte Rosa 2.0.
 
 #### 18.08.2023 [CT-team] Code freeze
