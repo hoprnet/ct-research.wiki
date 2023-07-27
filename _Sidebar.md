@@ -1,5 +1,6 @@
 * [Home](Home)
 * [Roadmap](Roadmap)
+* [Insights](Insights)
 * Conception
   * [App structure](App-structure)
   * [Functionalities](Functionalities)
