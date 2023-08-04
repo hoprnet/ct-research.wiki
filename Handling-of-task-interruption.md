@@ -29,5 +29,5 @@ Once those method run, there's only three possibility to terminate them:
 
 In the last case, it is desired to have the termination to be as quick as possible without breaking something else.
 The `asyncio` documentation is quite vague on what is the best method to terminate a task manually, but community stated the following:
-- each task should have a `done_callback` added on creation using `task.add_done_callback(<callback>)`. This avoid task to have a pending status after cancellation.
+- each task should have a `done_callback` added before termination `task.add_done_callback(<callback>)`. This avoid task to have a pending status after cancellation.
 - when the interruption is done, tasks needs to be cancelled using `task.cancel()`
