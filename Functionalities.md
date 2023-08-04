@@ -12,3 +12,6 @@ The first version of the ct-app is only concerned with a stable (i.e. the ct-app
 - Substitute rewards for users who have staked in Season 7/8 but are not running a node. Not everyone will have the opportunity to enter the network as access is permissioned. 
 - Measurement of latency, privacy, or bandwidth aspects of the monte rosa production network. 
 - The ct-app will not take the underlying request distribution strategy over 1 HOP messages of RPCh into account other than the total volume distributed. For example, if the demand for RPCh is high, the ct-app will be able to reduce its output.
+
+### Extra functionalities documentation
+- [Handling of task interruption](Handling-of-task-interruption)
