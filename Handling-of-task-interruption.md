@@ -1,0 +1,1 @@
+Some modules, the `Netwatcher` and the `EconomicHandler`, deeply rely on asynchronous method thanks to the `asyncio` library.
