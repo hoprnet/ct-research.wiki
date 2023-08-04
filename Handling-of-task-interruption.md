@@ -1,1 +1,1 @@
-Some modules, the `Netwatcher` and the `EconomicHandler`, deeply rely on asynchronous method thanks to the `asyncio` library.
+Some modules, the [`Netwatcher`](Netwatcher-and-Postman) and the [`EconomicHandler`](EconomicHandler), deeply rely on asynchronous method thanks to the `asyncio` library.
