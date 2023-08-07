@@ -1,1 +1,6 @@
 - Explanation of error codes used by the core-team for the api calls: [link](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status#successful_responses)
+- Prometheus client: [link](https://github.com/prometheus/client_python#histogram)
+- Testing ressources:
+  - [Mutation testing with Python](https://medium.com/analytics-vidhya/unit-testing-in-python-mutation-testing-7a70143180d8)
+  - [Intro to property-based testing in Python](https://www.freecodecamp.org/news/intro-to-property-based-testing-in-python-6321e0c2f8b/)
+  - [An introduction to mutation testing in Python](https://opensource.com/article/20/7/mutmut-python) 
