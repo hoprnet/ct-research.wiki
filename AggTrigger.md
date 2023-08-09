@@ -6,4 +6,4 @@ Only one instance is running at the same time. A backup instance will take-over 
 
 ### Definition of operation
 
-The `AggTrigger` runs constantly. An asynchronous loop keeps the instance alive. Once every 2h, it makes a request to the `Aggregator` to the `aggregator/to_db` endpoint. This request triggers the `Aggregator` to send the computed list of peers to the database.
+The `AggTrigger` runs constantly. An asynchronous loop keeps the instance alive. Every 2h, it makes a request to the `Aggregator` to the `aggregator/to_db` endpoint. This request triggers the `Aggregator` to send the computed list of peers to the database.
