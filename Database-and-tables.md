@@ -11,4 +11,9 @@ This table contains the links between peers (nodes in the wild) with nodes (node
 - `timestamp`: when the data has been added to the database table
 
 ### `rewardTable`
-This table contains the result of the 
+This table contains the result of the messages distributions. These results are defined in tasks that are created by the `Postman`.
+The content of this table is composed of the following fields:
+- `id`: autogenerate unique entry ID
+- `peer_id`: the address of the peer that was subject to message distribution
+- `node_address`: the node that sends the message to the peer
+- `count`: the number of message send to the peer
