@@ -11,4 +11,7 @@
     This Wiki is meant to store informations relative to the ct-app.<br>
 It may also contain thoughts, meeting notes, requirements and more.
   </p>
+  <p align="center">
+  Monitoring - Alerts
+  </p>
 </p>
