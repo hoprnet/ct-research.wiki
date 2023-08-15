@@ -23,6 +23,16 @@ Multiple identical instances needs to run simultaneously. Each of them have no i
 - generate tasks in a message queue (store successful/unsuccessful tasks)
 
 ### Definition of operation
+#### Netwatcher
+`Netwatcher` is deeply relying on asynchronous tasks. All he does is independent from other inside processes. The pace at which the `Netwatcher` execute his tasks is defined as follows:
+- gathering peers is done in the background every 10 minutes
+- "as fast as possible", NW pings all the peers
+- as soon as a bunch (50) peers have been pinged, those 50 peers are sent to the `Aggregator` (or maximum every 1 hour)
+    - if ping is faster than transmission, we replace the last latency measurement by a new one
+    - if ping is too slow, a smaller list is sent to the `Aggregator`
+
+After some time, the NW will have a big bunch of reachable peers in a list, associated with their last latency measurements. The pinging process should be completely random so that each peer gets an equal change of being pinged by all NWs.
+
 #### Postman
 
 The sending of messages is handles by, what is called in the app, a `Postman`. A single task is assigned to it: sending 1 hop messages.
