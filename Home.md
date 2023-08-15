@@ -23,7 +23,7 @@ It may also contain thoughts, meeting notes, requirements and more.
 alt="Prometheus Logo">
       </a>
       <a href="https://rabbitmq.ctdapp.net/" target="_blank" rel="noopener noreferrer">
-        <img width="50" src="https://cdn.imgbin.com/16/25/11/imgbin-rabbitmq-scalable-graphics-portable-network-graphics-check-transparent-BPSb4V8FRbBXtadmzknY3f5an.jpg" alt="Prometheus Logo">
+        <img width="50" src="https://cdn.freebiesupply.com/logos/large/2x/rabbitmq-logo-png-transparent.png" alt="Prometheus Logo">
       </a>
   </p>
 </p>
