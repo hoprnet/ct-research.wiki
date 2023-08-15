@@ -12,6 +12,11 @@
 It may also contain thoughts, meeting notes, requirements and more.
   </p>
   <p align="center">
-  Monitoring - Alerts
+      <a href="https://grafana.ctdapp.net/" target="_blank" rel="noopener noreferrer">
+        <img width="50" src="https://upload.wikimedia.org/wikipedia/commons/a/a1/Grafana_logo.svg" alt="Grafana Logo">
+      </a>
+      <a href="https://prometheus.ctdapp.net/" target="_blank" rel="noopener noreferrer">
+        <img width="50" src="https://upload.wikimedia.org/wikipedia/commons/3/38/Prometheus_software_logo.svg" alt="Prometheus Logo">
+      </a>
   </p>
 </p>
