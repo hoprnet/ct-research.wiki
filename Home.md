@@ -19,7 +19,12 @@ It may also contain thoughts, meeting notes, requirements and more.
         <img width="50" src="https://upload.wikimedia.org/wikipedia/commons/3/38/Prometheus_software_logo.svg" alt="Prometheus Logo">
       </a>
       <a href="https://argocd.ctdapp.net/" target="_blank" rel="noopener noreferrer">
-        <img width="50" src="https://www.wescale.fr/hs-fs/hubfs/argo-icon-color.png?width=300&height=300&name=argo-icon-color.png" alt="Prometheus Logo">
+        <img width="50" src="https://www.wescale.fr/hs-fs/hubfs/argo-icon-color.png?width=300&height=300&name=argo-icon-color.png" 
+alt="Prometheus Logo">
+      </a>
+      <a href="https://rabbitmq.ctdapp.net/" target="_blank" rel="noopener noreferrer">
+        <img width="50" src="https://banner2.cleanpng.com/20180830/gel/kisspng-rabbitmq-scalable-vector-graphics-clip-art-portabl-rabbitmq-logo-svg-vector-amp-png-transparent-v-5b882f8e8c17a1.2098597615356517265738.jpg" alt="Prometheus Logo">
       </a>
   </p>
 </p>
+
