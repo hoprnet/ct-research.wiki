@@ -16,4 +16,7 @@ The content of this table is composed of the following fields:
 - `id`: autogenerate unique entry ID
 - `peer_id`: the address of the peer that was subject to message distribution
 - `node_address`: the node that sends the message to the peer
-- `count`: the number of message send to the peer
+- `expected_count`: the number of messages that should have been sent through the peer
+- `effective_count`: the number of messages sent through the peer
+- `status`: the status of the messages delivery
+- `timestamp`: the epoch at which the first task was executed
