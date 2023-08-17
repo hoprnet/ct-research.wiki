@@ -6,7 +6,7 @@
   - [An introduction to mutation testing in Python](https://opensource.com/article/20/7/mutmut-python) 
 - Asyncio Video: [link](https://www.youtube.com/watch?v=sW76-pRkZk8)
 - smart contract adddresses used for staging:
-- ["environment\_type": "staging", "indexer\_start\_block\_number": 29487392, "token": "0x66225dE86Cac02b32f34992eb3410F59DE416698"]
+  - ["environment\_type": "staging", "indexer\_start\_block\_number": 29487392, "token": "0x66225dE86Cac02b32f34992eb3410F59DE416698"]
 -  "channels": "0x51b0BDA0aF2d760302cA433aDEdd3858f9Bfb4C4",
 -  "network\_registry": "0xfFB525604eaF206fdeF48e199DBA377f7FE1DEEC",
 -  "network\_registry\_proxy": "0xAE254E8e28680F7b1A5cE1a2b24d1aa5E8Fc41a3",
