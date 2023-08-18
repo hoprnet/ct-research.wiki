@@ -15,3 +15,4 @@ The first version of the ct-app is only concerned with a stable (i.e. the ct-app
 
 ### Extra functionalities documentation
 - [Handling of task interruption](Handling-of-task-interruption)
+- [Strategy for channel funding](Strategy-for-channel-funding)
