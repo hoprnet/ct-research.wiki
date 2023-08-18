@@ -7,7 +7,8 @@ Nodes need two types of tokens in order to operate. First, nodes need `xDai` whi
 - `Netwatcher` nodes as well as the `Economic_handler` node use `xDai` to pay for transaction fees. `Netwatcher` nodes require more `xDai` as the `Economic_handler`node as they perform more actions that require smart contract interactions, like the opening of payment channels. Nevertheless, the `Economic_handler` needs `xDai` as it must at least announce itself to the network on-chain once.
 - `Postman/Netwatcher` nodes require `wxHOPR` as payment channels to 1-HOP relay nodes must be funded at all times. The reason is that sending messages to reward 1-HOP relay nodes are taking from the funds of the outgoing channel from the `Postman` node to the relay node. If a channel runs out of funds messages cannot be sent.
 
-### Funding Strategy 
+### Why we need a funding strategy 
 
-We need an auto-funding strategy for funding payment channels with `wxHOPR` as the `ct-app` must maintain a large number of payment channels. Therefore, manual monitoring of the channel balances and manual funding is impossible.     
-     
+We need an auto-funding strategy for funding payment channels with `wxHOPR` as the `ct-app` must maintain a large number of payment channels. Therefore, manual monitoring of the channel balances and manual funding is impossible. We start with manual funding of nodes with `xDai` for the following two reasons. First, our nodes are not expected to consume many `xDai` due to the low transaction fees on `gnosis_chain`. Second, we are able to monitor all of our nodes and trigger alarms in case nodes should run out of balance. However, in future iterations we should also think of a strategy to auto-fund nodes with `xDai` as the number of nodes that we control might grow to a number that is not managable anymore.     
+
+### Funding strategy     
