@@ -9,6 +9,9 @@ Nodes need two types of tokens in order to operate. First, nodes need `xDai` whi
 
 ### Why we need a funding strategy 
 
-We need an auto-funding strategy for funding payment channels with `wxHOPR` as the `ct-app` must maintain a large number of payment channels. Therefore, manual monitoring of the channel balances and manual funding is impossible. We start with manual funding of nodes with `xDai` for the following two reasons. First, our nodes are not expected to consume many `xDai` due to the low transaction fees on `gnosis_chain`. Second, we are able to monitor all of our nodes and trigger alarms in case nodes should run out of balance. However, in future iterations we should also think of a strategy to auto-fund nodes with `xDai` as the number of nodes that we control might grow to a number that is not managable anymore.     
+We need an auto-funding strategy for funding payment channels with `wxHOPR` as the `ct-app` must maintain a large number of payment channels. Therefore, manual monitoring of the channel balances and manual funding is impossible. We start with manual funding of nodes with `xDai` for the following two reasons. First, our nodes are not expected to consume much `xDai` due to the low transaction fees on `gnosis_chain`. Second, we are able to monitor all of our nodes and trigger alarms in case nodes should run out of balance. However, in future iterations we should also think of a strategy to auto-fund nodes with `xDai` as the number of nodes that we control might grow to a number that is not managable anymore.     
 
-### Funding strategy     
+### Funding strategy
+
+- Prefered strategy: This strategy is the preferred auto-funding strategy as it offers more security: https://github.com/hoprnet/hoprnet/issues/5180 However, this strategy is not in scope for `providence`.
+- Alternative strategy: We will set the `allowance` of the safe that manages the `ct-app` nodes to the maximum. Nodes will take `wxHOPR` on demand from the safe. Therefore, payment channels will never run out of funds. However, this strategy has a higher security risk as we cannot set a threshold for nodes as described in the `prefered strategy`. That is, someone with root access to one of the ct nodes can take as many funds from the safe as needed.     
