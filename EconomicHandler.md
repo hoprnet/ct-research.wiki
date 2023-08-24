@@ -1,4 +1,4 @@
-![simple_economichandler_alpha](https://github.com/hoprnet/ct-research/assets/61140535/13dd62de-9b7a-417a-b7c9-c749575fa6d2)
+![app-structure-economichandler-focus](images/app-structure/economichandler-focus.png)
 
 ### Global purpose
 

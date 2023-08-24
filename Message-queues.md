@@ -1,4 +1,4 @@
-![simple_queue_alpha](https://github.com/hoprnet/ct-research/assets/61140535/5faee2d0-6497-4333-8d98-e97b3761c907)
+![app-structure-message-queues-focus](images/app-structure/message-queues-focus.png)
 
 ### Global purpose
 The purpose of message queues is to distributes messages (or tasks in our case) from one part of the structure to another. This is done in a way that the `Worker` (the one that execute the task) does not need to know the `Producer` (the one that created a task), and vice versa.

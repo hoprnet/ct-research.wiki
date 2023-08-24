@@ -14,7 +14,7 @@ Here's a list of the services used by the app:
 - [Subgraph](Subgraph)
 
 The interaction between those modules and services is provided down below. Also, a more [detailed one](App-structure-v7.0) is available.
-![ct-app-storage-location_simple](https://github.com/hoprnet/ct-research/assets/61140535/6136fb41-1808-4dc7-aa92-1851f0789700)
+![app-structure-overview](images/app-structure/overview.png)
 
 ### History
 - [v1.0](App-structure-v1.0)

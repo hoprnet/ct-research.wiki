@@ -1,4 +1,4 @@
-![simple_agg_alpha](https://github.com/hoprnet/ct-research/assets/61140535/23e6e6af-d1d0-4393-a5b7-5ed715461849)
+![app-structure-aggregator-focus](images/app-structure/aggregator-focus.png)
 
 ### Global purpose
 The `Aggregator` is a Python module that will gathers all the peers seen by the `Netwatcher`s and save the aggregated list in a postgreSQL table.

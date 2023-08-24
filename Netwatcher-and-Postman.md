@@ -1,4 +1,5 @@
 ![simple_nw_alpha](https://github.com/hoprnet/ct-research/assets/61140535/876ac61e-3a8c-4d38-8035-65ee2d9a76a4)
+![app-structure-netwatcher-and-postman-focus](images/app-structure/netwatcher-and-postman-focus.png)
 
 ### Global purpose
 `Netwatcher` is a Python module acting as a side-car to a `hoprd-node`.

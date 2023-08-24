@@ -1,4 +1,4 @@
-![simple_agg_alpha](https://github.com/hoprnet/ct-research/assets/61140535/23e6e6af-d1d0-4393-a5b7-5ed715461849)
+![app-structure-aggtrigger-focus](images/app-structure/aggtrigger-focus.png)
 
 The `AggTrigger` frequently triggers the Aggregator to send its content to the DB.
 
