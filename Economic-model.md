@@ -82,20 +82,11 @@ $$
 
 ## Example 
 
-Assume that $c=0$, $a=1$, $b=1$ so that $s(x_i) = x_i$. Furthermore, assume $n=3$ node runners $i \in {1,2,3}$ with stake $x_1 = 10$, $x_2 = 20$, $x_3 = 70$ and one CT-dApp instance $y=1$.  
-
-**Cover Traffic Probability:**
-Given these assumptions $p(x_1) = 0.1$, $p(x_2) = 0.2$, and $p(x_3) = 0.7$. 
-
-**Rewards:**
-For the calculation of expected rewards $r(x_i)$ assume that the ticket price is $TicketPrice=0.1$, the winning probability of a ticket is $TicketWinningProb=1$, and the maximum amount of messages that the ct-dapp is able to sent in a month $t=1$ is $CtOutput_1=100$.  
-
-- $r(x_1) = 0.1 \cdot 100 \cdot 0.01 \cdot 1 = 0.1$ HOPR
-- $r(x_2) = 0.2 \cdot 100 \cdot 0.01 \cdot 1 = 0.2$ HOPR
-- $r(x_3) = 0.7 \cdot 100 \cdot 0.01 \cdot 1 = 0.7$ HOPR
-
-**Budget:** 
-The above example implies a budget of $1$ HOPR token ($100 \cdot 0.01$) that the ct-dapp distributes in a month.  
-
-**APY:**
-In this example, the expected rewards imply an APY of 12% for each of the 3 node runners.   
+|                              |      Node A     |     Node B     |     Node C     |     Node D     |     Node E     |
+|------------------------------|-----------------|----------------|----------------|----------------|----------------|
+| Stake (wxHOPR)               |      10000      |      30000     |      50000     |      50000     |      75000     |
+| CT probability (pct)         |      4.65       |      13.95     |      23.26     |      23.26     |      34.88     |
+| Expected reward (wxHOPR)     |      465.12     |      1395.35   |      2325.58   |      2325.58   |      3488.37   |
+| Expected tickets             |      465        |      1395      |      2326      |      2326      |      3488      |
+| APY (pct)                    |      55.81      |      55.81     |      55.81     |      55.81     |      55.81     |
+  
