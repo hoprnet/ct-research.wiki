@@ -4,7 +4,9 @@ The economic model presented here is a comprehensive framework that calculates t
 
 ### Model Parameters
 
-- `budget`: This parameter represents the total funds available to incentivize node runners over a specific time frame. The parameter is currently set to `100000` HOPR.
+- `budget`: This parameter represents the total funds available to incentivize node runners over a specified distribution period. The parameter is currently set to `100000` HOPR.
+
+- `budget_period`: This parameter represents the distribution period of a given budget in seconds. The parameter is currently set to `2628000` seconds (i.e. ~ 1 Month).
 
 RPCh Ticket Price: This is the price of a ticket that nodes receive as a reward for relaying messages in the network.
 
