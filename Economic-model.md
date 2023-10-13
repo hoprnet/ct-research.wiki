@@ -1,10 +1,10 @@
 ### Introduction
 
-The economic model presented here is a comprehensive framework that calculates the expected rewards for node runners in a decentralized network based on various parameters. These rewards are essential for incentivizing participants in the network and ensuring its privacy, stability and efficiency. The model also provides the flexibility to incentivize node runners with low stakes to increase their stakes and encourages those with high stakes to distribute their stakes among multiple nodes.
+The economic model presented here is a comprehensive framework that calculates the expected rewards for node runners in a decentralized network based on various parameters. These rewards are essential for incentivizing participants in the network and ensuring its privacy, stability and efficiency. The model also provides the flexibility to incentivize node runners with low stakes to increase their stakes and encourages those with high stakes to distribute their stakes among multiple nodes (i.e. decentralize privacy).
 
 ### Model Parameters
 
-- 'budget':This parameter represents the total funds available to incentivize node runners over a specific time frame. The parameter is currently set to '100000' HOPR.
+- `budget`: This parameter represents the total funds available to incentivize node runners over a specific time frame. The parameter is currently set to `100000` HOPR.
 
 RPCh Ticket Price: This is the price of a ticket that nodes receive as a reward for relaying messages in the network.
 
