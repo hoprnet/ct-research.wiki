@@ -1,4 +1,21 @@
-The economic model models the expected reward of a node runner can expect given the underlying parameters. The following parameters are included in the model: 
+### Introduction
+
+The economic model presented here is a comprehensive framework that calculates the expected rewards for node runners in a decentralized network based on various parameters. These rewards are essential for incentivizing participants in the network and ensuring its privacy, stability and efficiency. The model also provides the flexibility to incentivize node runners with low stakes to increase their stakes and encourages those with high stakes to distribute their stakes among multiple nodes.
+
+### Model Parameters
+
+- 'budget':This parameter represents the total funds available to incentivize node runners over a specific time frame. The parameter is currently set to '100000' HOPR.
+
+RPCh Ticket Price: This is the price of a ticket that nodes receive as a reward for relaying messages in the network.
+
+Number of Packets the Incentive-App Must Output per Second: It indicates the rate at which the incentive application must produce output, measured in packets per second.
+
+APY for Node Runners: Annual Percentage Yield (APY) is a measure of the expected annual return on investment for node runners based on their stake and rewards.
+
+Number of Deployed Incentive-App Instances: This parameter reflects the number of instances of the incentive application running in the network.
+
+Number of Node Runners: It represents the total count of node runners participating in the network.
+
 
 - total budget (in HOPR) for a given time period
 - RPCh ticket price
@@ -6,12 +23,6 @@ The economic model models the expected reward of a node runner can expect given 
 - APY for node runners
 - Number of deployed incenitve-app instances
 - Number of node runners  
-
-Furthermore, the model allows to: 
-
-- incentivize node runners with a low stake to stake more 
-- incentivize node runners with a high stake to split their stake between multiple nodes 
-- define a threshold that defines whether the stake of a node runner should be considered as high or low 
 
 ### Expected Rewards
 
