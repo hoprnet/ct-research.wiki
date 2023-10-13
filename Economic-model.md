@@ -8,6 +8,8 @@ The economic model presented here is a comprehensive framework that calculates t
 
 - `budget_period`: This parameter represents the distribution period of a given budget in seconds. The parameter is currently set to `2628000` seconds (i.e. ~ 1 Month).
 
+- `dist_freq`: The distribution frequency of a given `budget` in a given `budget_period`. The parameter is currently set to `180`. It follows that a distribution occurs every `budget_period/dist_freq` seconds.
+
 RPCh Ticket Price: This is the price of a ticket that nodes receive as a reward for relaying messages in the network.
 
 Number of Packets the Incentive-App Must Output per Second: It indicates the rate at which the incentive application must produce output, measured in packets per second.
