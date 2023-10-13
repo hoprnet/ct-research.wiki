@@ -2,6 +2,51 @@
 
 The economic model presented here is a comprehensive framework that calculates the expected rewards for node runners in a decentralized network based on various parameters. These rewards are essential for incentivizing participants in the network and ensuring its privacy, stability and efficiency. The model also provides the flexibility to incentivize node runners with low stakes to increase their stakes and encourages those with high stakes to distribute their stakes among multiple nodes to decentralize privacy.
 
+### Expected Reward Calculation
+
+The following function $r(x_i)$ calculates the expected reward for a given stake $x_i \in \mathbb{R}^{+}$ of node runner $i$: 
+
+$$
+r(x_i) = p(x_i) \cdot y \cdot \text{CtOutput}_t \cdot \text{TicketPrice} \cdot \text{TicketWinningProb}
+$$
+
+- $CtOutput_t \in \mathbb{Z}^{+}$ denotes the total number of 1 HOP messages that a single instance of the ct-dApp must send in a given period of time $t \in \mathbb{R}^{+}$. 
+- $y \in \mathbb{Z}^{+}$ denotes the total number of ct-dApp instances.
+- $TicketPrice \in \mathbb{R}^{+}$ denotes the ticket price. I.e. the reward that the node receives for relaying a message.  
+- $TicketWinningProb \in (0,1]$ denotes the winning probability of a ticket. For now this is set to 100% at the hoprd level.
+- $p(x_i) \in [0,1]$ denotes the probability to receive cover traffic given stake $x_i$.
+
+### Cover Traffic Probability
+
+The following function calculates the probability $p(x_i)$, which depends on stake $x_i$, that node runner $i$ gets selected for ct: 
+ 
+$$
+p(x_i) = \frac{s(x_i)}{\sum\limits_{\substack{i = i}}^{n} s(x_i)} = \frac{s(x_i)}{n \cdot \bar{s}(x_i)} \quad \text{where}
+\quad \bar{s}(x_i) = \frac{1}{n} \cdot \sum\limits_{\substack{i = i}}^{n} s(x_i)
+$$
+
+Note that $n$ denotes the total number of available nodes (e.g. pingable and with an incoming open channel from the ct-dapp). Furthermore, note that: 
+
+$$
+\sum\limits_{\substack{i = 1}}^{n} p(x_i) = 1
+$$
+
+The function $s(x_i)$ takes the stake of a given node runner $x_i$ and transforms it. The goal of the transformation is to provide a flexible way to dis-incentivice low and large staking amounts:
+
+$$
+s(x_i) = \begin{cases}
+f(x_i) = a \cdot x_i, & \quad \text{if } l \leq x_i \leq c \\
+g(x_i) = a \cdot c + (x_i - c)^{\frac{1}{b}}, & \quad \text{if } x_i > c
+\end{cases}
+$$
+
+- $l \in \mathbb{R}^{+}$ denotes the minimum required stake amount for nodes to participate in the ct distribution. 
+- $c \in \mathbb{R}^{+}$ denotes the cutoff stake of the piecewise function $s(x_i)$. The cutoff determines when a node will be considered as a high or low stake node. 
+- $a \in \mathbb{R}^{+}$ controls the slope of $f(x_i)$. The higher $a$ the higher the incentives to stake more (i.e. dis-incentivice low staking amounts). 
+- $b \in \mathbb{R}^{+}$ controls the curvature of $g(x_i)$. The higher $b$ the higher the incentives to spin-up another node and split the stake (i.e. dis-incentivice high stakes).  
+
+Note that the transformation of stake is based on the assumption that there is 1 node per address. For addresses that manage multiple nodes (i.e. multiple peer id's are linked to the same address) my suggestion is to simply split stake uniformly between addresses to ensure model consistency.  
+
 ### Model Parameters
 
 - `budget`: This parameter represents the total funds available to incentivize node runners over a specified distribution period. The parameter is currently set to `100000` HOPR.
@@ -10,23 +55,7 @@ The economic model presented here is a comprehensive framework that calculates t
 
 - `dist_freq`: The distribution frequency of a given `budget` in a given `budget_period`. The parameter is currently set to `180`. It follows that a distribution occurs approximately every `budget_period/dist_freq` seconds.
 
-RPCh Ticket Price: This is the price of a ticket that nodes receive as a reward for relaying messages in the network.
 
-Number of Packets the Incentive-App Must Output per Second: It indicates the rate at which the incentive application must produce output, measured in packets per second.
-
-APY for Node Runners: Annual Percentage Yield (APY) is a measure of the expected annual return on investment for node runners based on their stake and rewards.
-
-Number of Deployed Incentive-App Instances: This parameter reflects the number of instances of the incentive application running in the network.
-
-Number of Node Runners: It represents the total count of node runners participating in the network.
-
-
-- total budget (in HOPR) for a given time period
-- RPCh ticket price
-- Number of packets the incentive-app must output per second
-- APY for node runners
-- Number of deployed incenitve-app instances
-- Number of node runners  
 
 ### Expected Rewards
 
