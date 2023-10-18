@@ -11,7 +11,7 @@ r(x_i) = p(x_i) \cdot \text{budget}_t
 $$
 
 - $p(x_i) \in [0,1]$ denotes the probability of a node runner with stake $x_i$ being selected for cover traffic.  
-- The `budget` parameter represents the total funds available to incentivize node runners over a specified distribution period $t$. The parameter is currently set to `100000` HOPR.
+- The `budget` parameter represents the total funds available to incentivize node runners over a specified distribution period $t$. The parameter is currently set to `100000` wxHOPR.
 
 - The `budget_period` parameter `t` represents the distribution period of a given budget in seconds. The `budget_period` is currently set to `2628000` seconds (i.e. ~ 1 Month).
 
@@ -39,10 +39,10 @@ g(x_i) = a \cdot c + (x_i - c)^{\frac{1}{b}}, & \quad \text{if } x_i > c
 \end{cases}
 $$
 
-- $l \in \mathbb{R}^{+}$ denotes the minimum required stake amount for nodes to participate in the ct distribution. 
-- $c \in \mathbb{R}^{+}$ denotes the cutoff stake of the piecewise function $s(x_i)$. The cutoff determines when a node will be considered as a high or low stake node. 
-- $a \in \mathbb{R}^{+}$ controls the slope of $f(x_i)$. The higher $a$ the higher the incentives to stake more (i.e. dis-incentivice low staking amounts). 
-- $b \in \mathbb{R}^{+}$ controls the curvature of $g(x_i)$. The higher $b$ the higher the incentives to spin-up another node and split the stake (i.e. dis-incentivice high stakes).  
+- $l \in \mathbb{R}^{+}$ denotes the minimum required stake amount for nodes to participate in the ct distribution. The parameter is currently set to `10000` wxHOPR. 
+- $c \in \mathbb{R}^{+}$ denotes the cutoff stake of the piecewise function $s(x_i)$. The cutoff determines when a node will be considered as a high or low stake node. The parameter is currently set to `75000` wxHOPR.
+- $a \in \mathbb{R}^{+}$ controls the slope of $f(x_i)$. The higher $a$ the higher the incentives to stake more (i.e. dis-incentivice low staking amounts). The parameter is currently set to `1`.
+- $b \in \mathbb{R}^{+}$ controls the curvature of $g(x_i)$. The higher $b$ the higher the incentives to spin-up another node and split the stake (i.e. dis-incentivice high stakes). The parameter is currently set to `1.4`.  
 
 Note that the stake transformation formula is based on the assumption that one safe manages only one node. Once one safe will be allowed to manage multiple nodes the model must be adjusted. For example, stake in a node's safe  could be splitted uniformly between nodes to ensure model consistency.  
 
