@@ -52,9 +52,6 @@ Note that the stake transformation formula is based on the assumption that one s
 
 - `budget_period`: This parameter represents the distribution period of a given budget in seconds. The parameter is currently set to `2628000` seconds (i.e. ~ 1 Month).
 
-- `dist_freq`: The distribution frequency of a given `budget` in a given `budget_period`. The parameter is currently set to `180`. It follows that a distribution occurs approximately every `budget_period/dist_freq` seconds.
-
-
 
 ### Expected Rewards
 
@@ -122,6 +119,10 @@ Note that the following APY calculation assumes a budget that is given in **mont
 $$
 APY\big(r(x_i), s(x_i)\big) = \frac{r(x_i) \cdot 12/t}{s(x_i)}       
 $$
+
+### Distribution frequency 
+
+- `dist_freq`: The distribution frequency of a given `budget` in a given `budget_period`. The parameter is currently set to `180`. It follows that a distribution occurs approximately every `budget_period/dist_freq` seconds.
 
 ## Example 
 
