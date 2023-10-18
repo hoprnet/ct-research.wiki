@@ -4,7 +4,7 @@ The economic model presented here is a comprehensive framework that calculates t
 
 ### Expected Reward Calculation
 
-The model uses a function, denoted as $r(x_i)$, to calculate the expected reward for a specific node runner $i$ based on their stake $x_i \in \mathbb{R}^{+}$. The formula for this calculation is as follows:
+The model uses a function, denoted as $r(x_i)$, to calculate the expected reward for a specific node runner $i$ based on their stake $x_i \in \mathbb{R}^{+}$. Note that stake $x_i$ is the sum of `wxHOPR` tokens in the safe and payment channels. The formula for this calculation is as follows:
 
 $$
 r(x_i) = p(x_i) \cdot \text{budget}_t
