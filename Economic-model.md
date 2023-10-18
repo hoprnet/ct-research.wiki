@@ -1,4 +1,4 @@
-### Introduction
+### Model Purpose 
 
 The economic model presented here is a comprehensive framework that calculates the expected rewards for node runners in a decentralized network based on various parameters. These rewards are essential for incentivizing participants in the network and ensuring its privacy, stability and efficiency. The model also provides the flexibility to incentivize node runners with low stakes to increase their stakes and encourages those with high stakes to distribute their stakes among multiple nodes to decentralize privacy.
 
@@ -46,10 +46,9 @@ $$
 
 Note that the stake transformation formula is based on the assumption that one safe manages only one node. Once one safe will be allowed to manage multiple nodes the model must be adjusted. For example, stake in a node's safe  could be splitted uniformly between nodes to ensure model consistency.  
 
+### Calculation of CT-App throughput  
 
-### Relationship between Budget, CT-dApp output and the ticket price 
-
-The output of a single instance of the CT-dApp $CtOutput_t$ can be denoted as follows, given the assumption that the CT-dApp uses 1 HOP messages to distribute funds:
+One can use the model to calculate the throughput of a single CT-dApp instance denoted by $CtOutput_t$. This is crucial information in order to optimize app performance and to ensure an efficient resource allocation. This can be denoted as follows, given the assumption that the CT-dApp uses 1 HOP messages to distribute tokens:
 
 $$
 \text{CtOutput}_t = \frac{\text{Budget}_t}{\text{TicketPrice} \cdot \text{TicketWinningProb} \cdot y}
@@ -61,7 +60,9 @@ $$
 \text{MesPerSec} = \frac{\text{CtOutput}_t}{t\cdot30\cdot24\cdot60\cdot60}
 $$
 
-### Annual Percentage Yield (APY) Calculation 
+### Annual Percentage Rate (APR) Calculation 
+
+The APR calculation is a key aspect of the model as it helps node runners to understand their potential annual returns based on their stake and expected rewards. The APR fromula takes into account the expected reward $r(x_i)$ and the node's stake $s(x_i)$ over a specified budget timeframe in months. 
 
 Note that the following APY calculation assumes a budget that is given in **month** as a time unit $t$. For example, a two weeks budget implies that $t=0.5$.  
 
@@ -116,7 +117,9 @@ $$
 | Expected tickets             |      38         |     115        |     192        |     192        |     287        |      96        |     9080       |
 | APY (pct)                    |      4.6        |      4.6       |      4.6       |      4.6       |      4.6       |      4.6       |      1.09      |
 
+### Model Summary 
 
+In summary, this economic model provides a comprehensive framework for understanding and optimizing the incentives and rewards for node runners in a decentralized network. It takes into account various parameters and considerations to ensure the network's stability and growth while incentivizing participation.
 
 
   
