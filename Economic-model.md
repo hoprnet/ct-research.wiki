@@ -4,21 +4,20 @@ The economic model presented here is a comprehensive framework that calculates t
 
 ### Expected Reward Calculation
 
-The following function $r(x_i)$ calculates the expected reward for a given stake $x_i \in \mathbb{R}^{+}$ of node runner $i$: 
+The model uses a function, denoted as $r(x_i)$, to calculate the expected reward for a specific node runner $i$ based on their stake $x_i \in \mathbb{R}^{+}$. The formula for this calculation is as follows:
 
 $$
-r(x_i) = p(x_i) \cdot y \cdot \text{CtOutput}_t \cdot \text{TicketPrice} \cdot \text{TicketWinningProb}
+r(x_i) = p(x_i) \cdot \text{budget}_t
 $$
 
-- $CtOutput_t \in \mathbb{Z}^{+}$ denotes the total number of 1 HOP messages that a single instance of the ct-dApp must send in a given period of time $t \in \mathbb{R}^{+}$. 
-- $y \in \mathbb{Z}^{+}$ denotes the total number of ct-dApp instances.
-- $TicketPrice \in \mathbb{R}^{+}$ denotes the ticket price. I.e. the reward that the node receives for relaying a message.  
-- $TicketWinningProb \in (0,1]$ denotes the winning probability of a ticket. For now this is set to 100% at the hoprd level.
-- $p(x_i) \in [0,1]$ denotes the probability to receive cover traffic given stake $x_i$.
+- $p(x_i) \in [0,1]$ denotes the probability of a node runner with stake $x_i$ being selected for cover traffic.  
+- The `budget` parameter represents the total funds available to incentivize node runners over a specified distribution period $t$. The parameter is currently set to `100000` HOPR.
+
+- The `budget_period` parameter `t` represents the distribution period of a given budget in seconds. The `budget_period` is currently set to `2628000` seconds (i.e. ~ 1 Month).
 
 ### Cover Traffic Probability
 
-The following function calculates the probability $p(x_i)$, which depends on stake $x_i$, that node runner $i$ gets selected for ct: 
+The probability $p(x_i)$ is a vital component of the model, as it determines the likelihood of a node runner being chosen for cover traffic. This probability depends on the node's stake ($x_i$) and is computed using a formula that takes into account the stakes of all node runners in the network (This ensures that probabilities sum to 1). The function $s(x_i)$ is used to transform a node runner's stake to calculate this probability. It introduces flexibility in incentivizing both low and high-stake node runners to increase or distribute their stake among multiple nodes. The formula is as follows:
  
 $$
 p(x_i) = \frac{s(x_i)}{\sum\limits_{\substack{i = i}}^{n} s(x_i)} = \frac{s(x_i)}{n \cdot \bar{s}(x_i)} \quad \text{where}
