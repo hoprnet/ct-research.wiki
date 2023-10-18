@@ -1,4 +1,4 @@
-# WIP
+## Work in Progress
 
 ### Model Purpose 
 
