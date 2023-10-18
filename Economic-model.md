@@ -17,20 +17,20 @@ $$
 
 ### Cover Traffic Probability
 
-The probability $p(x_i)$ is a vital component of the model, as it determines the likelihood of a node runner being chosen for cover traffic. This probability depends on the node's stake ($x_i$) and is computed using a formula that takes into account the stakes of all node runners in the network (This ensures that probabilities sum to 1). The function $s(x_i)$ is used to transform a node runner's stake to calculate this probability. It introduces flexibility in incentivizing both low and high-stake node runners to increase or distribute their stake among multiple nodes. The formula is as follows:
+The probability $p(x_i)$ is the main component of the model, as it determines the likelihood of a node runner being chosen for cover traffic. This probability depends on the node's stake $x_i$ and is computed using a formula that takes into account the stakes of all node runners in the network (This ensures that probabilities sum to 1). The formula is as follows:
  
 $$
 p(x_i) = \frac{s(x_i)}{\sum\limits_{\substack{i = i}}^{n} s(x_i)} = \frac{s(x_i)}{n \cdot \bar{s}(x_i)} \quad \text{where}
 \quad \bar{s}(x_i) = \frac{1}{n} \cdot \sum\limits_{\substack{i = i}}^{n} s(x_i)
 $$
 
-Note that $n$ denotes the total number of available nodes (e.g. pingable and with an incoming open channel from the ct-dapp). Furthermore, note that: 
+Note that $n$ denotes the total number of available nodes (e.g. pingable and with an incoming open payment channel from the ct-dapp). Furthermore, note that: 
 
 $$
 \sum\limits_{\substack{i = 1}}^{n} p(x_i) = 1
 $$
 
-The function $s(x_i)$ takes the stake of a given node runner $x_i$ and transforms it. The goal of the transformation is to provide a flexible way to dis-incentivice low and large staking amounts:
+The function $s(x_i)$ is used to transform a node runner's stake to calculate this probability. It introduces flexibility in incentivizing both low and high-stake node runners to increase or distribute their stake among multiple nodes:
 
 $$
 s(x_i) = \begin{cases}
@@ -44,7 +44,7 @@ $$
 - $a \in \mathbb{R}^{+}$ controls the slope of $f(x_i)$. The higher $a$ the higher the incentives to stake more (i.e. dis-incentivice low staking amounts). 
 - $b \in \mathbb{R}^{+}$ controls the curvature of $g(x_i)$. The higher $b$ the higher the incentives to spin-up another node and split the stake (i.e. dis-incentivice high stakes).  
 
-Note that the transformation of stake is based on the assumption that there is 1 node per address. For addresses that manage multiple nodes (i.e. multiple peer id's are linked to the same address) my suggestion is to simply split stake uniformly between addresses to ensure model consistency.  
+Note that the stake transformation formula is based on the assumption that one safe manages only one node. Once one safe will be allowed to manage multiple nodes the model must be adjusted. For example, stake in a node's safe  could be splitted uniformly between nodes to ensure model consistency.  
 
 ### Model Parameters
 
