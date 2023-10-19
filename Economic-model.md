@@ -51,7 +51,7 @@ Note that the stake transformation formula is based on the assumption that one s
 
 ### CT-App throughput  
 
-One can use the model to calculate the throughput of a single CT-dApp instance denoted by $CtOutput_t$. This is crucial information in order to optimize app performance and to ensure an efficient resource allocation. This can be denoted as follows, given the assumption that the CT-dApp uses 1 HOP messages to distribute tokens:
+We can calculate the throughput of a single CT-dApp instance, denoted by $CtOutput_t$. The throughput metric can be used to assess the performance limits of a HOPRd node with respect to the throughput that a CT-dApp instance is expected to output conditional on the parameters of the model. We can denote this as follows given the assumption that CT-dApp uses 1 HOP messages to distribute tokens:
 
 $$
 \text{CtOutput}_t = \frac{\text{Budget}_t}{\text{TicketPrice} \cdot \text{TicketWinningProb} \cdot y}
@@ -120,7 +120,7 @@ $$
 | Expected tickets             |      38         |     115        |     192        |     192        |     287        |      96        |     9080       |
 | APY (pct)                    |      4.6        |      4.6       |      4.6       |      4.6       |      4.6       |      4.6       |      1.09      |
 
-### Model Summary 
+## Model Summary 
 
 In summary, this economic model provides a comprehensive framework for understanding and optimizing the incentives and rewards for node runners in a decentralized network. It takes into account various parameters and considerations to ensure the network's stability and growth while incentivizing participation.
 
