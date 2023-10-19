@@ -11,7 +11,7 @@ $$
 r(x_i) = p(x_i) \cdot \text{budget}_t
 $$
 
-- $p(x_i) \in [0,1]$ denotes the probability of a node runner with stake $x_i$ being selected for cover traffic.  
+- $p(x_i) \in (0,1]$ denotes the probability of a node runner with stake $x_i$ being selected for cover traffic.  
 - The `budget` parameter represents the total funds available to incentivize node runners over a specified distribution period $t$. The parameter is currently set to `100000` wxHOPR.
 
 - The `budget_period` parameter `t` represents the distribution period of a given budget in seconds. The `budget_period` is currently set to `2628000` seconds (i.e. ~ 1 Month).
@@ -54,13 +54,16 @@ Note that the stake transformation formula is based on the assumption that one s
 We can calculate the throughput of a single CT-dApp instance, denoted by $CtOutput_t$. The throughput metric can be used to assess the performance limits of a HOPRd node with respect to the throughput that a CT-App instance is expected to output conditional on the parameters of the model. We can denote this as follows given the assumption that CT-App uses 1 HOP messages to distribute tokens:
 
 $$
-\text{CtOutput}_t = \frac{\text{Budget}_t}{\text{TicketPrice} \cdot \text{winning_prob}} \cdot \frac{s}{y}
+\text{CtOutput}_t = \frac{\text{budget}_t \cdot s}{p \cdot w \cdot y}
 $$
 
-- `ticket_price` is the price of a ticket that nodes receive as a reward for relaying messages in the network. The `ticket_price` parameter is currently set to `0.1`.
-- `winning_prob` denotes the winning probability of a ticket. The `winning_prob` parameter is currently set to `1`. This means each relayed ticket is a winning ticket and, therefore, has a value. 
+- `ticket_price`, denoted by `p`, is the price of a ticket that nodes receive as a reward for relaying messages in the network. The `ticket_price` parameter is currently set to `0.1`.
 
-Remember that the `budget_period` parameter `t` represents the distribution period of a given budget in seconds. This can be used to calculate the number of messages per second that a single ct-dApp instance must output:
+- `winning_prob`, denoted by `w` $\in (0,1]$, is the winning probability of a ticket. The `winning_prob` parameter is currently set to `1`. This means each relayed ticket is a winning ticket and, therefore, has a value. 
+
+- $s \in [0,1]$ denotes the ratio of rewards distributed via the hopr protocal compared to airdroped. `s` is currently set to `1`, which means that all rewards are distributed via the hopr protocol. Note that `s` can be used to balance ct-app throughput and parameter changes that have implication for througput (e.g. changes in the ticket price).  
+
+Remember that the `budget_period` parameter `t` represents the distribution period of a given budget in seconds. This can be used to calculate the number of messages per second, denoted by `MesPerSec`, that a single ct-dApp instance must output:
 
 $$
 \text{MesPerSec} = \frac{\text{CtOutput}_t}{t}
