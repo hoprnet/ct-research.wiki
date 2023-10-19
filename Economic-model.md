@@ -51,7 +51,7 @@ Note that the stake transformation formula is based on the assumption that one s
 
 ### CT-App throughput  
 
-We can calculate the throughput of a single CT-dApp instance, denoted by $CtOutput_t$. The throughput metric can be used to assess the performance limits of a HOPRd node with respect to the throughput that a CT-dApp instance is expected to output conditional on the parameters of the model. We can denote this as follows given the assumption that CT-dApp uses 1 HOP messages to distribute tokens:
+We can calculate the throughput of a single CT-dApp instance, denoted by $CtOutput_t$. The throughput metric can be used to assess the performance limits of a HOPRd node with respect to the throughput that a CT-App instance is expected to output conditional on the parameters of the model. We can denote this as follows given the assumption that CT-App uses 1 HOP messages to distribute tokens:
 
 $$
 \text{CtOutput}_t = \frac{\text{Budget}_t}{\text{TicketPrice} \cdot \text{TicketWinningProb} \cdot y}
