@@ -47,7 +47,9 @@ $$
 
 Note that the stake transformation formula is based on the assumption that one safe manages only one node. Once one safe will be allowed to manage multiple nodes the model must be adjusted. For example, stake in a node's safe  could be splitted uniformly between nodes to ensure model consistency.  
 
-## CT-App throughput  
+## Metrics
+
+### CT-App throughput  
 
 One can use the model to calculate the throughput of a single CT-dApp instance denoted by $CtOutput_t$. This is crucial information in order to optimize app performance and to ensure an efficient resource allocation. This can be denoted as follows, given the assumption that the CT-dApp uses 1 HOP messages to distribute tokens:
 
@@ -61,7 +63,7 @@ $$
 \text{MesPerSec} = \frac{\text{CtOutput}_t}{t\cdot30\cdot24\cdot60\cdot60}
 $$
 
-## Annual Percentage Rate (APR)  
+### Annual Percentage Rate (APR)  
 
 The APR calculation is a key aspect of the model as it helps node runners to understand their potential annual returns based on their stake and expected rewards. The APR fromula takes into account the expected reward $r(x_i)$ and the node's stake $s(x_i)$ over a specified budget timeframe in months. 
 
@@ -71,11 +73,11 @@ $$
 APY\big(r(x_i), s(x_i)\big) = \frac{r(x_i) \cdot 12/t}{s(x_i)}       
 $$
 
-## Distribution frequency 
+### Distribution frequency 
 
 - `dist_freq`: The distribution frequency of a given `budget` in a given `budget_period`. The parameter is currently set to `180`. It follows that a distribution occurs approximately every `budget_period/dist_freq` seconds.
 
-## Example 
+## Examples 
 
 |                              |      Node A     |     Node B     |     Node C     |     Node D     |     Node E     |
 |------------------------------|-----------------|----------------|----------------|----------------|----------------|
