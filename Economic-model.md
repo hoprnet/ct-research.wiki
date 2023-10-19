@@ -54,23 +54,24 @@ Note that the stake transformation formula is based on the assumption that one s
 We can calculate the throughput of a single CT-dApp instance, denoted by $CtOutput_t$. The throughput metric can be used to assess the performance limits of a HOPRd node with respect to the throughput that a CT-App instance is expected to output conditional on the parameters of the model. We can denote this as follows given the assumption that CT-App uses 1 HOP messages to distribute tokens:
 
 $$
-\text{CtOutput}_t = \frac{\text{Budget}_t}{\text{TicketPrice} \cdot \text{TicketWinningProb} \cdot y}
+\text{CtOutput}_t = \frac{\text{Budget}_t}{\text{TicketPrice} \cdot \text{winning_prob}} \cdot \frac{s}{y}
 $$
 
-Note that $t$ denotes the budget timeframe in **month**. For example, a two weeks budget implies that $t=0.5$. The following equation calculate the number of messages per second that a single ct-dApp instance must output:
+- `ticket_price` is the price of a ticket that nodes receive as a reward for relaying messages in the network. The `ticket_price` parameter is currently set to `0.1`.
+- `winning_prob` denotes the winning probability of a ticket. The `winning_prob` parameter is currently set to `1`. This means each relayed ticket is a winning ticket and, therefore, has a value. 
+
+Remember that the `budget_period` parameter `t` represents the distribution period of a given budget in seconds. This can be used to calculate the number of messages per second that a single ct-dApp instance must output:
 
 $$
-\text{MesPerSec} = \frac{\text{CtOutput}_t}{t\cdot30\cdot24\cdot60\cdot60}
+\text{MesPerSec} = \frac{\text{CtOutput}_t}{t}
 $$
 
 ### Annual Percentage Rate (APR)  
 
 The APR calculation is a key aspect of the model as it helps node runners to understand their potential annual returns based on their stake and expected rewards. The APR fromula takes into account the expected reward $r(x_i)$ and the node's stake $s(x_i)$ over a specified budget timeframe in months. 
 
-Note that the following APY calculation assumes a budget that is given in **month** as a time unit $t$. For example, a two weeks budget implies that $t=0.5$.  
-
 $$
-APY\big(r(x_i), s(x_i)\big) = \frac{r(x_i) \cdot 12/t}{s(x_i)}       
+APY\big(r(x_i), s(x_i)\big) = \frac{r(x_i) \cdot 12/t}{x_i}       
 $$
 
 ### Distribution frequency 
