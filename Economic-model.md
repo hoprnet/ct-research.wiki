@@ -162,7 +162,7 @@ The following table contains the baseline example that builds the foundation for
 | Expected tickets                        |      465        |      1395      |      2326      |      2326      |      3488      |
 | APR in pct.                             |      55.81      |      55.81     |      55.81     |      55.81     |      55.81     |
 
-### Node E Raises Stake To 100000 HOPR 
+### Node E Raises Stake Above The Threshold  
 
 |                                         |      Node A     |     Node B     |     Node C     |     Node D     |     Node E     |
 |-----------------------------------------|-----------------|----------------|----------------|----------------|----------------|
