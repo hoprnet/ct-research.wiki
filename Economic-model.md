@@ -63,6 +63,8 @@ $$
 
 - $s \in [0,1]$ denotes the ratio of rewards distributed via the hopr protocal compared to airdroped. `s` is currently set to `1`, which means that all rewards are distributed via the hopr protocol. Note that `s` can be used to balance ct-app throughput and parameter changes that have implication for througput (e.g. changes in the ticket price).  
 
+- $y \in \mathbb{R}^{+}$ denotes the number of ct-app instances. Currently there are `4` instances running in production.
+
 Remember that the `budget_period` parameter `t` represents the distribution period of a given budget in seconds. This can be used to calculate the number of messages per second, denoted by `MesPerSec`, that a single ct-dApp instance must output:
 
 $$
@@ -145,13 +147,20 @@ A final parameter of the model is the distribution frequency, denoted by `dist_f
 
 ## Examples 
 
-|                              |      Node A     |     Node B     |     Node C     |     Node D     |     Node E     |
-|------------------------------|-----------------|----------------|----------------|----------------|----------------|
-| Stake (wxHOPR)               |      10000      |      30000     |      50000     |      50000     |      75000     |
-| CT probability (pct)         |      4.65       |      13.95     |      23.26     |      23.26     |      34.88     |
-| Expected reward (wxHOPR)     |      465.12     |      1395.35   |      2325.58   |      2325.58   |      3488.37   |
-| Expected tickets             |      465        |      1395      |      2326      |      2326      |      3488      |
-| APY (pct)                    |      55.81      |      55.81     |      55.81     |      55.81     |      55.81     |
+The following examples illustrate the mechanics of the model. The examples are based on a network of size `n = 5` to `n = 7` labeled `A-G` respectively. The following parameters are used to illustrate the model: `a = 1`, `b = 1.4`, `c = 75000`, `l = 10000`, `budget = 10000`, `p = 1`, `w = 1`, `t = 2628000`, `s = 1`. 
+
+### Baseline example 
+
+The following table contains the baseline example that builds the foundation for the ones that follow. In this example, the network is of size `n = 5` and contains nodes labeled `A-E`. Row number `1` shows how much each node has staked as a sum of stake in payment channels and the node's safe. For example node `A` has a stake of 10000 wxHOPR.  
+
+|                                         |      Node A     |     Node B     |     Node C     |     Node D     |     Node E     |
+|-----------------------------------------|-----------------|----------------|----------------|----------------|----------------|
+| wxHOPR stake $(x_i)$                    |      10000      |      30000     |      50000     |      50000     |      75000     |
+| Transformed stake $(s_i)$               |      10000      |      30000     |      50000     |      50000     |      75000     |
+| CT probability $p(x_i)$ in pct.         |      4.65       |      13.95     |      23.26     |      23.26     |      34.88     |
+| Expected reward $r(x_i)$ in wxHOPR      |      465.12     |      1395.35   |      2325.58   |      2325.58   |      3488.37   |
+| Expected tickets                        |      465        |      1395      |      2326      |      2326      |      3488      |
+| APR in pct.                             |      55.81      |      55.81     |      55.81     |      55.81     |      55.81     |
 
 
 |                              |      Node A     |     Node B     |     Node C     |     Node D     |     Node E     |
