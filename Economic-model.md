@@ -83,6 +83,66 @@ where `31536000` are the number of seconds of a year with `365` days.
 
 A final parameter of the model is the distribution frequency, denoted by `dist_freq`. It determines the distribution frequency of a given `budget` in a given `budget_period`. The parameter is currently set to `180`. It follows that a distribution occurs approximately every `budget_period/dist_freq` seconds.
 
+## Model Parameter Overview
+
+`{
+    "parameters": {
+        "a": {
+            "value": 1,
+            "comment": "slope coefficient of linear equation f(x)"
+        },
+        "b": {
+            "value": 1.4,
+            "comment": "denominator of the exponent of nonlinear function g(x)"
+        },
+        "c": {
+            "value": 75000,
+            "comment": "threshold value defining the cutoff for when f(x) ends and g(x) starts"
+        },
+        "l": {
+            "value": 10000,
+            "comment": "lower limit of linear function (i.e. minimum required stake)"
+        }
+    },
+    "equations": {
+        "f_x": {
+            "formula": "a * x",
+            "condition": "l <= x <= c"
+        },
+        "g_x": {
+            "formula": "a * c + (x - c) ** (1 / b)",
+            "condition": "x > c"
+        }
+    },
+    "budget_param": {
+        "budget": {
+            "value": 100000,
+            "comment": "budget for the given distribution period"
+        },
+        "budget_period": {
+            "value": 2628000,
+            "comment": "budget period in seconds"
+        },
+        "s": {
+            "value": 1,
+            "comment": "split ratio between automated and airdrop mode"
+        },
+        "dist_freq": {
+            "value": 180,
+            "comment": "distribution frequency of rewards via the automatic distribution"
+        },
+        "ticket_price": {
+            "value": 0.1,
+            "comment": "Price of a ticket issued for relaying a packet"
+        },
+        "winning_prob": {
+            "value": 1,
+            "comment": "Probability that a ticket has a value"
+        }
+    }
+}`
+ 
+
 ## Examples 
 
 |                              |      Node A     |     Node B     |     Node C     |     Node D     |     Node E     |
