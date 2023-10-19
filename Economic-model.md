@@ -76,7 +76,7 @@ $$
 The APR calculation is a key aspect of the model as it helps node runners to understand their potential annual returns based on their stake and expected rewards. The APR fromula takes into account the expected reward $r(x_i)$ and the node's stake $x_i$ over a specified `budget_period`:
 
 $$
-APR\big(r(x_i), x_i)\big) = \frac{r(x_i)}{x_i} \cdot \frac{31536000}{t}       
+\text{APR}\big(r(x_i), x_i)\big) = \frac{r(x_i)}{x_i} \cdot \frac{31536000}{t}       
 $$
 
 where `31536000` are the number of seconds of a year with `365` days. 
@@ -149,7 +149,7 @@ A final parameter of the model is the distribution frequency, denoted by `dist_f
 
 The following examples illustrate the mechanics of the model. The examples are based on a network of size `n = 5` to `n = 7` labeled `A-G` respectively. The following parameters are used to illustrate the model: `a = 1`, `b = 1.4`, `c = 75000`, `l = 10000`, `budget = 10000`, `p = 1`, `w = 1`, `t = 2628000`, `s = 1`. 
 
-### Baseline example 
+### Baseline Example 
 
 The following table contains the baseline example that builds the foundation for the ones that follow. In this example, the network is of size `n = 5` and contains nodes labeled `A-E`. Row number `1` shows how much each node has staked as a sum of stake in payment channels and the node's safe. For example node `A` has a stake of 10000 wxHOPR. Row number `2` shows the transformed stake $(s_i)$ of a node. However, as each node has a stake smaller or equal to the threshold `c = 75000` stake is equal to transformed stake for each node. Row number `3` illustrates the probability to receive ct $p(x_i)$ given the parameters. In essence, the more a node has staked the higher the probability to receive ct at each distribution. Note that probabilites sum to `1` which is an important property of the model. Row number `4` shows how this translates into expected rewards for each node (i.e. budget multiplied by ct probability for each node). As the ct-app is not able to issue fractional tickets we round the expected reward which is displayed in row number `5`. The resulting APR for each node is displayed in the last row.  
 
@@ -162,14 +162,18 @@ The following table contains the baseline example that builds the foundation for
 | Expected tickets                        |      465        |      1395      |      2326      |      2326      |      3488      |
 | APR in pct.                             |      55.81      |      55.81     |      55.81     |      55.81     |      55.81     |
 
+### Node E Raises Stake To 100000 HOPR 
 
-|                              |      Node A     |     Node B     |     Node C     |     Node D     |     Node E     |
-|------------------------------|-----------------|----------------|----------------|----------------|----------------|
-| wxHOPR Stake              |      10000      |      30000     |      50000     |      50000     |      76384.8   |
-| CT probability (pct)         |      4.62       |      13.86     |      23.11     |      23.11     |      35.3      |
-| Expected reward (wxHOPR)     |      462.14     |      1386.42   |      2310.7    |      2310.7    |      3530.04   |
-| Expected tickets             |      462        |      1386      |      2311      |      2311      |      3530      |
-| APY (pct)                    |      55.46      |      55.46     |      55.46     |      55.46     |      42.36     |
+|                                         |      Node A     |     Node B     |     Node C     |     Node D     |     Node E     |
+|-----------------------------------------|-----------------|----------------|----------------|----------------|----------------|
+| wxHOPR stake $(x_i)$                    |      10000      |      30000     |      50000     |      50000     |      100000    |
+| ransformed stake $(s_i)$                |      10000      |      30000     |      50000     |      50000     |      76384.8   |
+| CT probability $p(x_i)$ in pct.         |      4.62       |      13.86     |      23.11     |      23.11     |      35.3      |
+| Expected reward $r(x_i)$ in wxHOPR      |      462.14     |      1386.42   |      2310.7    |      2310.7    |      3530.04   |
+| Expected tickets                        |      462        |      1386      |      2311      |      2311      |      3530      |
+| APR in pct.                             |      55.46      |      55.46     |      55.46     |      55.46     |      42.36     |
+
+### A New Node Enters The Network 
 
 |                              |      Node A     |     Node B     |     Node C     |     Node D     |     Node E     |     Node F     |
 |------------------------------|-----------------|----------------|----------------|----------------|----------------|----------------|
@@ -179,6 +183,8 @@ The following table contains the baseline example that builds the foundation for
 | Expected tickets             |      417        |      1250      |      2083      |      2083      |      3125      |      1042      |
 | APY (pct)                    |      50.0       |      50.0      |      50.0      |      50.0      |      50.0      |      50.0      |
 
+### A Whale Enters The Network 
+
 |                              |      Node A     |     Node B     |     Node C     |     Node D     |     Node E     |     Node F     |     Node G     |
 |------------------------------|-----------------|----------------|----------------|----------------|----------------|----------------|----------------|
 | Stake (wxHOPR)               |      10000      |      30000     |      50000     |      50000     |      75000     |      25000     |    174463.71   |
@@ -186,6 +192,8 @@ The following table contains the baseline example that builds the foundation for
 | Expected reward (wxHOPR)     |     241.28      |     723.83     |    1206.38     |    1206.38     |    1809.57     |     603.19     |     4209.38    |
 | Expected tickets             |      241        |      724       |     1206       |     1206       |     1810       |      603       |      4209      |
 | APY (pct)                    |      28.95      |      28.95     |     28.95      |     28.95      |     28.95      |     28.95      |       0.51     |
+
+### The Impact of a Whale   
 
 |                              |      Node A     |     Node B     |     Node C     |     Node D     |     Node E     |     Node F     |     Node G     |
 |------------------------------|-----------------|----------------|----------------|----------------|----------------|----------------|----------------|
