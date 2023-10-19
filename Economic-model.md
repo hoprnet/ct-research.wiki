@@ -1,10 +1,10 @@
 ## Work in Progress
 
-### Model Purpose 
+## The Model 
 
 The economic model presented here is a comprehensive framework that calculates the expected rewards for node runners in a decentralized network based on various parameters. These rewards are essential for incentivizing participants in the network and ensuring its privacy, stability and efficiency. The model also provides the flexibility to incentivize node runners with low stakes to increase their stakes and encourages those with high stakes to distribute their stakes among multiple nodes to decentralize privacy.
 
-### Expected Reward Calculation
+## Expected Rewards
 
 The model uses a function, denoted as $r(x_i)$, to calculate the expected reward for a specific node runner $i$ based on their stake $x_i \in \mathbb{R}^{+}$. Note that stake $x_i$ is the sum of wxHOPR tokens in the node's safe and payment channels. The formula for this calculation is as follows:
 
@@ -17,7 +17,7 @@ $$
 
 - The `budget_period` parameter `t` represents the distribution period of a given budget in seconds. The `budget_period` is currently set to `2628000` seconds (i.e. ~ 1 Month).
 
-### Cover Traffic Probability
+## Cover Traffic Probability
 
 The probability $p(x_i)$ is the main component of the model, as it determines the likelihood of a node runner being chosen for cover traffic. This probability depends on the node's stake $x_i$ and is computed using a formula that takes into account the stakes of all node runners in the network (This ensures that probabilities sum to 1). The formula is as follows:
  
@@ -48,7 +48,7 @@ $$
 
 Note that the stake transformation formula is based on the assumption that one safe manages only one node. Once one safe will be allowed to manage multiple nodes the model must be adjusted. For example, stake in a node's safe  could be splitted uniformly between nodes to ensure model consistency.  
 
-### Calculation of CT-App throughput  
+## CT-App throughput  
 
 One can use the model to calculate the throughput of a single CT-dApp instance denoted by $CtOutput_t$. This is crucial information in order to optimize app performance and to ensure an efficient resource allocation. This can be denoted as follows, given the assumption that the CT-dApp uses 1 HOP messages to distribute tokens:
 
@@ -62,7 +62,7 @@ $$
 \text{MesPerSec} = \frac{\text{CtOutput}_t}{t\cdot30\cdot24\cdot60\cdot60}
 $$
 
-### Annual Percentage Rate (APR) Calculation 
+## Annual Percentage Rate (APR)  
 
 The APR calculation is a key aspect of the model as it helps node runners to understand their potential annual returns based on their stake and expected rewards. The APR fromula takes into account the expected reward $r(x_i)$ and the node's stake $s(x_i)$ over a specified budget timeframe in months. 
 
@@ -72,7 +72,7 @@ $$
 APY\big(r(x_i), s(x_i)\big) = \frac{r(x_i) \cdot 12/t}{s(x_i)}       
 $$
 
-### Distribution frequency 
+## Distribution frequency 
 
 - `dist_freq`: The distribution frequency of a given `budget` in a given `budget_period`. The parameter is currently set to `180`. It follows that a distribution occurs approximately every `budget_period/dist_freq` seconds.
 
