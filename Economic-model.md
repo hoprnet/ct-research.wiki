@@ -193,7 +193,7 @@ The following table contains the baseline example that builds the foundation for
 | Expected tickets             |      241        |      724       |     1206       |     1206       |     1810       |      603       |      4209      |
 | APY (pct)                    |      28.95      |      28.95     |     28.95      |     28.95      |     28.95      |     28.95      |       0.51     |
 
-### The Impact of a Whale   
+### The Impact Of Parameter `b` 
 
 |                              |      Node A     |     Node B     |     Node C     |     Node D     |     Node E     |     Node F     |     Node G     |
 |------------------------------|-----------------|----------------|----------------|----------------|----------------|----------------|----------------|
