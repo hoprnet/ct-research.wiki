@@ -156,7 +156,7 @@ A final parameter of the model is the distribution frequency, denoted by `dist_f
 
 |                              |      Node A     |     Node B     |     Node C     |     Node D     |     Node E     |
 |------------------------------|-----------------|----------------|----------------|----------------|----------------|
-| wxHOPR Stake $(x_i)$              |      10000      |      30000     |      50000     |      50000     |      76384.8   |
+| wxHOPR Stake              |      10000      |      30000     |      50000     |      50000     |      76384.8   |
 | CT probability (pct)         |      4.62       |      13.86     |      23.11     |      23.11     |      35.3      |
 | Expected reward (wxHOPR)     |      462.14     |      1386.42   |      2310.7    |      2310.7    |      3530.04   |
 | Expected tickets             |      462        |      1386      |      2311      |      2311      |      3530      |
