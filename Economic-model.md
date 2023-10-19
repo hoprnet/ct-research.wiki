@@ -49,7 +49,7 @@ Note that the stake transformation formula is based on the assumption that one s
 
 ## Metrics
 
-### CT-App throughput  
+### CT-App Throughput  
 
 We can calculate the throughput of a single CT-dApp instance, denoted by $CtOutput_t$. The throughput metric can be used to assess the performance limits of a HOPRd node with respect to the throughput that a CT-App instance is expected to output conditional on the parameters of the model. We can denote this as follows given the assumption that CT-App uses 1 HOP messages to distribute tokens:
 
@@ -71,15 +71,17 @@ $$
 
 ### Annual Percentage Rate (APR)  
 
-The APR calculation is a key aspect of the model as it helps node runners to understand their potential annual returns based on their stake and expected rewards. The APR fromula takes into account the expected reward $r(x_i)$ and the node's stake $s(x_i)$ over a specified budget timeframe in months. 
+The APR calculation is a key aspect of the model as it helps node runners to understand their potential annual returns based on their stake and expected rewards. The APR fromula takes into account the expected reward $r(x_i)$ and the node's stake $x_i$ over a specified `budget_period`:
 
 $$
-APY\big(r(x_i), s(x_i)\big) = \frac{r(x_i) \cdot 12/t}{x_i}       
+APR\big(r(x_i), x_i)\big) = \frac{r(x_i)}{x_i} \cdot \frac{31536000}{t}       
 $$
 
-### Distribution frequency 
+where `31536000` are the number of seconds of a year with `365` days. 
 
-- `dist_freq`: The distribution frequency of a given `budget` in a given `budget_period`. The parameter is currently set to `180`. It follows that a distribution occurs approximately every `budget_period/dist_freq` seconds.
+### Distribution Frequency 
+
+A final parameter of the model is the distribution frequency, denoted by `dist_freq`. It determines the distribution frequency of a given `budget` in a given `budget_period`. The parameter is currently set to `180`. It follows that a distribution occurs approximately every `budget_period/dist_freq` seconds.
 
 ## Examples 
 
