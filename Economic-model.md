@@ -87,7 +87,8 @@ A final parameter of the model is the distribution frequency, denoted by `dist_f
 
 ## Model Parameter Overview
 
-`{
+```json
+{
     "parameters": {
         "a": {
             "value": 1,
@@ -142,7 +143,7 @@ A final parameter of the model is the distribution frequency, denoted by `dist_f
             "comment": "Probability that a ticket has a value"
         }
     }
-}`
+}```
  
 
 ## Examples 
