@@ -190,6 +190,8 @@ Now imagine that `Node E` does not increase its stake above `75000` wxHOPR but i
 
 ### A Whale Enters The Network 
 
+Lets consider the situation where a whale `Node G` with a stake of `10000000` wxHOPR enters the network. The take-away from this example is that only `174464` wxHOPR of the total stake of `10000000` wxHOPR, due to the stake transformation, count towards the probability to receive ct calculation. Thanks to the stake transformation, the APR of all other nodes in the network stays at a high level of `29`% even though `Node G` joins the network with a disproportionately high stake compared to all other nodes.     
+
 |                              |      Node A     |     Node B     |     Node C     |     Node D     |     Node E     |     Node F     |     Node G     |
 |------------------------------|-----------------|----------------|----------------|----------------|----------------|----------------|----------------|
 | wxHOPR stake $(x_i)$         |      10000      |      30000     |      50000     |      50000     |      75000     |      25000     |      10000000  |
@@ -200,6 +202,8 @@ Now imagine that `Node E` does not increase its stake above `75000` wxHOPR but i
 | APR in pct.        |      28.95      |      28.95     |     28.95      |     28.95      |     28.95      |     28.95      |       0.51     |
 
 ### The Key To Decentralized Privacy
+
+What happens if we decrease parameter `b=1.4` to `b=1.1`? In other words, we reduce the penalty applied to high stakes. One can see that in this case the reward of all nodes drops below `5`% and the whale `Node G` takes almost all the rewards. In this situation, all other nodes have no to little incentive to relay messages and the whale node almost relays all messages which results in a privacy problem. Therefore, parameter `b` is critical to ensure that all nodes are incentivices to relay messages and to ensure privacy. 
 
 |                              |      Node A     |     Node B     |     Node C     |     Node D     |     Node E     |     Node F     |     Node G     |
 |------------------------------|-----------------|----------------|----------------|----------------|----------------|----------------|----------------|
