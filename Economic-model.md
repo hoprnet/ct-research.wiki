@@ -25,13 +25,13 @@ p(x_i) = \frac{s(x_i)}{\sum\limits_{\substack{i = i}}^{n} s(x_i)} = \frac{s(x_i)
 \quad \bar{s}(x_i) = \frac{1}{n} \cdot \sum\limits_{\substack{i = i}}^{n} s(x_i)
 $$
 
-Note that $n$ denotes the total number of available nodes (e.g. pingable and with an incoming open payment channel from the ct-dapp). Furthermore, note that: 
+Note that $n$ denotes the total number of available nodes (e.g. pingable and with an incoming open payment channel from the ct-dapp). Furthermore, note that probabilities sum to `1`: 
 
 $$
 \sum\limits_{\substack{i = 1}}^{n} p(x_i) = 1
 $$
 
-The function $s(x_i)$ is used to transform a node runner's stake to calculate this probability. It introduces flexibility in incentivizing both low and high-stake node runners to increase or distribute their stake among multiple nodes:
+The function $s(x_i)$ is used to transform a node runner's stake to calculate this probability. It introduces flexibility in incentivizing both low- and high-stake node runners to increase or distribute their stake among multiple nodes:
 
 $$
 s(x_i) = \begin{cases}
@@ -41,7 +41,7 @@ g(x_i) = a \cdot c + (x_i - c)^{\frac{1}{b}}, & \quad \text{if } x_i > c
 $$
 
 - $l \in \mathbb{R}^{+}$ denotes the minimum required stake amount for nodes to participate in the ct distribution. The parameter is currently set to `10000` wxHOPR. 
-- $c \in \mathbb{R}^{+}$ denotes the cutoff stake of the piecewise function $s(x_i)$. The cutoff determines when a node will be considered as a high or low stake node. The parameter is currently set to `75000` wxHOPR.
+- $c \in \mathbb{R}^{+}$ denotes the cutoff stake of the piecewise function $s(x_i)$. The cutoff determines when a node will be considered as a low- or high-stake node. The parameter is currently set to `75000` wxHOPR.
 - $a \in \mathbb{R}^{+}$ controls the slope of $f(x_i)$. The higher $a$ the higher the incentives to stake more (i.e. dis-incentivice low staking amounts). The parameter is currently set to `1`.
 - $b \in \mathbb{R}^{+}$ controls the curvature of $g(x_i)$. The higher $b$ the higher the incentives to spin-up another node and split the stake (i.e. dis-incentivice high stakes). The parameter is currently set to `1.4`.  
 
@@ -51,7 +51,7 @@ Note that the stake transformation formula is based on the assumption that one s
 
 ### CT-App Throughput  
 
-We can calculate the throughput of a single CT-dApp instance, denoted by $CtOutput_t$. The throughput metric can be used to assess the performance limits of a HOPRd node with respect to the throughput that a CT-App instance is expected to output conditional on the parameters of the model. We can denote this as follows given the assumption that CT-App uses 1 HOP messages to distribute tokens:
+We can calculate the throughput of a single ct-app instance, denoted by $CtOutput_t$. The throughput metric can be used to assess the performance limits of a HOPRd node with respect to the throughput that a ct-app instance is expected to output conditional on the parameters of the model. We can denote this as follows given the assumption that ct-app uses 1 HOP messages to distribute tokens:
 
 $$
 \text{CtOutput}_t = \frac{\text{budget}_t \cdot s}{p \cdot w \cdot y}
@@ -61,11 +61,11 @@ $$
 
 - `winning_prob`, denoted by `w` $\in (0,1]$, is the winning probability of a ticket. The `winning_prob` parameter is currently set to `1`. This means each relayed ticket is a winning ticket and, therefore, has a value. 
 
-- $s \in [0,1]$ denotes the ratio of rewards distributed via the hopr protocal compared to airdroped. `s` is currently set to `1`, which means that all rewards are distributed via the hopr protocol. Note that `s` can be used to balance ct-app throughput and parameter changes that have implication for througput (e.g. changes in the ticket price).  
+- $s \in [0,1]$ denotes the ratio of rewards distributed via the hopr protocol compared to airdroped. `s` is currently set to `1`, which means that all rewards are distributed via the hopr protocol. Note that `s` can be used to balance ct-app throughput and parameter changes that have implication for throughput (e.g. changes in the ticket price).  
 
 - $y \in \mathbb{R}^{+}$ denotes the number of ct-app instances. Currently there are `4` instances running in production.
 
-Remember that the `budget_period` parameter `t` represents the distribution period of a given budget in seconds. This can be used to calculate the number of messages per second, denoted by `MesPerSec`, that a single ct-dApp instance must output:
+Remember that the `budget_period` parameter `t` represents the distribution period of a given budget in seconds. This can be used to calculate the number of messages per second that the ct-app must output:
 
 $$
 \text{MesPerSec} = \frac{\text{CtOutput}_t}{t}
