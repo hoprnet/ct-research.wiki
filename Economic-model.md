@@ -143,7 +143,8 @@ A final parameter of the model is the distribution frequency, denoted by `dist_f
             "comment": "Probability that a ticket has a value"
         }
     }
-}```
+}
+```
  
 
 ## Examples 
