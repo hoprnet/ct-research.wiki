@@ -1,11 +1,10 @@
-### Current version: v0.7.0
+### Next version: v2.1.0
 
 The current state of the app's structure is made of many different modules, all implemented in Python. Also, a bunch of services are used to store or convey information. 
 Here's a list of the active modules:
-- [Netwatcher and Postman](Netwatcher-and-Postman)
-- [Aggregator](Aggregator)
-- [AggregatorTrigger](AggTrigger)
-- [EconomicHandler](EconomicHandler)
+- [CTCore](CTCore)
+- [Postman](Postman)
+
 
 Here's a list of the services used by the app:
 - [Database storage](Database-and-tables)
@@ -13,8 +12,8 @@ Here's a list of the services used by the app:
 - HTTP requests
 - [Subgraph](Subgraph)
 
-The interaction between those modules and services is provided down below. Also, a more [detailed one](App-structure-v7.0) is available.
-![app-structure-overview](images/app-structure/overview.png)
+The interaction between those modules and services is provided down below. Also, a more [detailed one](App-structure-v2.1.0) is available.
+![app-structure-overview-v2.1.0](images/app-structure/overview-v2.1.0.png)
 
 ### History
 - [v0.1.0](App-structure-v0.1.0)
@@ -24,3 +23,4 @@ The interaction between those modules and services is provided down below. Also,
 - [v0.5.0](App-structure-v0.5.0): *Added the AggTrigger that triggers every Xhours the Aggregator to store its data in the metricTable* 
 - [v0.6.0](App-structure-v0.6.0): *Added the `Postman`s as sidecar to HOPRd nodes*
 - [v0.7.0](App-structure-v0.7.0): *Changed `nw_id` to `node_address`*
+- [v2.1.0](App-structure-v2.1.0): *Simplified whole structure*

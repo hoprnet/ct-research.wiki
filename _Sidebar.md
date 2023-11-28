@@ -5,7 +5,7 @@
   * [App structure](App-structure)
   * [Functionalities](Functionalities)
   * [Economic model](Economic-model)
-  * [Aggregator load balancing](Aggregator-load-balancing)
+  <!-- * [Aggregator load balancing](Aggregator-load-balancing) -->
 * [Minute notes](Minute-notes)
   * [2023.06.12 Kickoff](2023.06.12-Kickoff)
   * [2023.06.15 Structure presentation](2023.06.15-Structure-presentation)
