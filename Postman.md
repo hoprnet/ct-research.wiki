@@ -16,4 +16,4 @@ This method while send `count` number of messages from the node that is attached
 - node is not available &rarr; the Postman redirect the task to a different one, attached to another node.
 - node is available &rarr; `Postman` initiate the sending of messages. If, while sending messages, something go wrong (connection to the node is lost, connection to the peer is lost, something else), the remaining message that are to be sent are redirected trough a new task to another node.
 
-After finishing sending messages (send all expected messages successfully, only some of them, or even no message delivered), a task is generated in a queue that goes to the `PLACEHOLDER`. This tasks contains the state of the message delivery. This task, once handled, will store the status of the message sending in the `rewardTable`.
+After finishing sending messages (send all expected messages successfully, only some of them, or even no message delivered), the result of the distribution is stored in a database table (`rewardTable`).
