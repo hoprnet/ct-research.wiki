@@ -4,7 +4,7 @@
   - [Intro to property-based testing in Python](https://www.freecodecamp.org/news/intro-to-property-based-testing-in-python-6321e0c2f8b/)
   - [An introduction to mutation testing in Python](https://opensource.com/article/20/7/mutmut-python) 
 - Asyncio [video](https://www.youtube.com/watch?v=sW76-pRkZk8)
-- smart contract info and adddresses used for the staging environment:
+- smart contract info and addresses used for the staging environment:
 ```json
 [
   "environment_type": "staging", 
