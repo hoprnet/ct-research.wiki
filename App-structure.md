@@ -1,6 +1,6 @@
 ### Next version: v2.1.0
 
-The current state of the app's structure is made of many different modules, all implemented in Python. Also, a bunch of services are used to store or convey information. 
+The current state of the app's structure is made of different modules, all implemented in Python. Also, a bunch of services are used to store or convey information. 
 Here's a list of the active modules:
 - [Core](Core)
 - [Postman](Postman)
