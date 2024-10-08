@@ -1,19 +1,13 @@
 ### Next version: v2.1.0
 
-The current state of the app's structure is made of different modules, all implemented in Python. Also, a bunch of services are used to store or convey information. 
-Here's a list of the active modules:
-- [Core](Core)
-- [Postman](Postman)
-
+The current state of the app's structure is made of a single module, [Core](Core), implemented in Python. This module mainly relies on various subgraphs to get the latest onchain data.
 
 Here's a list of the services used by the app:
 - [Database storage](Database-and-tables)
-- [Message queues](Message-queues)
-- HTTP requests
 - [Subgraph](Subgraph)
 
-The interaction between those modules and services is provided down below. Also, a more [detailed one](App-structure-v2.1.0) is available.
-![app-structure-overview-v2.1.0](images/app-structure/overview-v2.1.0.png)
+The interaction between those modules and services is provided down below. Also, a more [detailed one](App-structure-v3.4.0) is available.
+![app-structure-overview-v3.4.0](images/app-structure/overview-v3.4.0.png)
 
 ### History
 - [v0.1.0](App-structure-v0.1.0)
