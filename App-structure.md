@@ -18,4 +18,4 @@ The interaction between those modules and services is provided down below. Also,
 - [v0.6.0](App-structure-v0.6.0): *Added the `Postman`s as sidecar to HOPRd nodes*
 - [v0.7.0](App-structure-v0.7.0): *Changed `nw_id` to `node_address`*
 - [v2.1.0](App-structure-v2.1.0): *Simplified whole structure*
-- [v3.4.0](App-structure-v3.4.0): **
+- [v3.4.0](App-structure-v3.4.0): *Merged sending functionality to the Core module, removed GCP dependency*
