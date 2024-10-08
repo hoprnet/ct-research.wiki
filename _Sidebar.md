@@ -4,7 +4,7 @@
   * [App structure](App-structure)
   * [Functionalities](Functionalities)
   * Economic models
-    * [Legacy](Economic-model)
+    * [Legacy](Legavy-economic-model)
     * [Orestes](Orestes-economic-model)
   <!-- * [Aggregator load balancing](Aggregator-load-balancing) -->
 * [Minute notes](Minute-notes)
