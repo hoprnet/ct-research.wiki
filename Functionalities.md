@@ -2,8 +2,6 @@ The first version of the ct-app is only concerned with a stable (i.e. the ct-app
 
 ### What the ct-app does
 
-- Run in semi-automated mode: This mode will output a csv file containing the information needed to perform reward airdrops. 
-- Run in fully-automated mode: This mode will distribute rewards using 1 HOP messages. 
 - The ct-app will exclusively use 1 HOP messages (send back to the host) to distribute messages.
 - The ct-app sends messages according to the [economic model](Economic-model)
 
