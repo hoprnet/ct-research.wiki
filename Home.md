@@ -18,7 +18,7 @@ It may also contain thoughts, meeting notes, requirements and more.
       <a href="https://prometheus.prod.hoprnet.link/" target="_blank" rel="noopener noreferrer">
         <img width="50" src="https://upload.wikimedia.org/wikipedia/commons/3/38/Prometheus_software_logo.svg" alt="Prometheus Logo" title="Prometheus">
       </a>
-      <a href="https://https://argocd.prod.hoprnet.link/" target="_blank" rel="noopener noreferrer">
+      <a href="https://argocd.prod.hoprnet.link/" target="_blank" rel="noopener noreferrer">
         <img width="50" src="https://www.wescale.fr/hs-fs/hubfs/argo-icon-color.png?width=300&height=300&name=argo-icon-color.png" 
 alt="Argo CD Logo" title="Argo CD">
       </a>
