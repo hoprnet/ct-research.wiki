@@ -1,6 +1,6 @@
 Subgraphs are used in different ways in the `ctdapp`.
 
-### Allocations on mainnet: `hopr-allocations`
+#### Allocations on mainnet: `hopr-allocations`
 
 #### Allocations on gnosis: `hopr-allocations---gnosis`
 
