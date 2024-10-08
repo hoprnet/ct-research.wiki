@@ -3,7 +3,9 @@
 * Conception
   * [App structure](App-structure)
   * [Functionalities](Functionalities)
-  * [Economic model](Economic-model)
+  * Economic model
+    *[Legacy](Economic-model)
+    *[Orestes](Orestes-economic-model)
   <!-- * [Aggregator load balancing](Aggregator-load-balancing) -->
 * [Minute notes](Minute-notes)
   * [2023.06.12 Kickoff](2023.06.12-Kickoff)
