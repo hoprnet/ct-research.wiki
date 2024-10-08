@@ -3,7 +3,7 @@
 * Conception
   * [App structure](App-structure)
   * [Functionalities](Functionalities)
-  * Economic model
+  * Economic models
     * [Legacy](Economic-model)
     * [Orestes](Orestes-economic-model)
   <!-- * [Aggregator load balancing](Aggregator-load-balancing) -->
